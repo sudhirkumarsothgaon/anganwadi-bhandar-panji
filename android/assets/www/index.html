@@ -573,7 +573,7 @@
       <div class="kpi-card">
         <div class="kpi-label">दालें व सोयाबीन शेष</div>
         <div class="kpi-val text-indigo" id="kpiPulseBalance">0.000</div>
-        <div class="kpi-sub">चना दाल + चना + सोयाबीन</div>
+        <div class="kpi-sub">मसूर दाल + चना + सोयाबीन</div>
       </div>
     </section>
 
@@ -848,7 +848,7 @@
     const ITEMS_CONFIG = [
       { id: 'rice', name: 'चावल', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 0 },
       { id: 'moongDal', name: 'मूंग दाल', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 0 },
-      { id: 'chanaDal', name: 'चना दाल', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 0 },
+      { id: 'masoorDal', name: 'मसूर दाल', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 0 },
       { id: 'chana', name: 'चना', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 0 },
       { id: 'peanuts', name: 'मूंगफली', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 0 },
       { id: 'jaggery', name: 'गुड़', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 0 },
@@ -909,6 +909,16 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.center && parsed.stock && Array.isArray(parsed.entries)) {
+            if (parsed.stock.chanaDal && !parsed.stock.masoorDal) {
+              parsed.stock.masoorDal = parsed.stock.chanaDal;
+              delete parsed.stock.chanaDal;
+            }
+            parsed.entries.forEach(entry => {
+              if (entry && entry.spent && entry.spent.chanaDal !== undefined && entry.spent.masoorDal === undefined) {
+                entry.spent.masoorDal = entry.spent.chanaDal;
+                delete entry.spent.chanaDal;
+              }
+            });
             return parsed;
           }
         }
@@ -1025,7 +1035,7 @@
       document.getElementById('kpiRiceBalance').textContent = fmtQty(stockSummary.rice.balance, 3);
       document.getElementById('kpiRiceTotal').textContent = fmtQty(stockSummary.rice.total, 3);
 
-      const pulseSum = stockSummary.chanaDal.balance + stockSummary.chana.balance + stockSummary.soyabean.balance;
+      const pulseSum = stockSummary.masoorDal.balance + stockSummary.chana.balance + stockSummary.soyabean.balance;
       document.getElementById('kpiPulseBalance').textContent = fmtQty(pulseSum, 3);
 
       populateCenterForm();
