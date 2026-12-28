@@ -4,12 +4,12 @@
 
 ## Direct Links
 
-- **Android APK Download (v1.0.0):**
-  [Anganwadi_Bhandar_Panji_v1.0.0.apk](https://github.com/sudhirkumarsothgaon/anganwadi-bhandar-panji/releases/download/v1.0.0/Anganwadi_Bhandar_Panji_v1.0.0.apk)
+- **Android APK Download (1-Click, v1.0.0, 46 KB):**
+  https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/Anganwadi_Bhandar_Panji_v1.0.0.apk
+- **Backup APK Download (GitHub Raw):**
+  https://github.com/sudhirkumarsothgaon/anganwadi-bhandar-panji/raw/main/Anganwadi_Bhandar_Panji_v1.0.0.apk
 - **Live PWA App (Browser / Install App):**
   https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/
-- **Releases Page:**
-  https://github.com/sudhirkumarsothgaon/anganwadi-bhandar-panji/releases/latest
 
 ## Android Phone par APK Install Kaise Karein
 
