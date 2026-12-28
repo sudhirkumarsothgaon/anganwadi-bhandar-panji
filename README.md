@@ -4,18 +4,18 @@
 
 ## Direct Links
 
-- **Short Android APK Download (Latest v1.2.0, 46 KB):**
+- **Short Android APK Download (Latest v1.3.0, 46 KB):**
   https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/app.apk
-- **Android APK Download (v1.2.0, 46 KB):**
-  https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/Anganwadi_Bhandar_Panji_v1.2.0.apk
+- **Android APK Download (v1.3.0, 46 KB):**
+  https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/Anganwadi_Bhandar_Panji_v1.3.0.apk
 - **Backup APK Download (GitHub Raw):**
   https://github.com/sudhirkumarsothgaon/anganwadi-bhandar-panji/raw/main/app.apk
 - **Live PWA App (Browser / Install App):**
   https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/
 - **Privacy Policy (Google Play / App Stores):**
   https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/privacy-policy.html
-- **Google Play Store App Bundle (`.aab`, v1.2.0, Android 16 / API 36):**
-  https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/Anganwadi_Bhandar_Panji_v1.2.0.aab
+- **Google Play Store App Bundle (`.aab`, v1.3.0, Android 16 / API 36):**
+  https://sudhirkumarsothgaon.github.io/anganwadi-bhandar-panji/Anganwadi_Bhandar_Panji_v1.3.0.aab
 - **Store Listing Text & Data Safety Guide:** [PLAY_STORE_LISTING.md](PLAY_STORE_LISTING.md)
 - **Store Graphics (`512×512` icon, `1024×500` feature graphic, screenshots):** [store-assets/](store-assets/)
 
@@ -42,6 +42,7 @@ This app is an **independent, unofficial helper tool** for personal record-keepi
 - Fixed misplaced service worker `<script>` registration inside `exportToExcel()` in `index.html` and moved it before `</body>`.
 - Fixed misaligned `प्राप्त:` and `कुल योग:` table headers in Tab 2 (`rowspan="3"` on `बच्चे 3 वर्ष से छोटे`).
 - Bumped service worker cache to `bhandar-panji-v2`.
-- Built offline Android WebView APK and Play-compliant AAB (`versionCode 3`, `v1.2.0`, `targetSdk 36` / Android 16, `minSdk 24`, no `INTERNET` permission) with native `Downloads` export (`AndroidAPI.saveFile`) and Print / Save-PDF support.
+- Built offline Android WebView APK and Play-compliant AAB (`versionCode 4`, `v1.3.0`, `targetSdk 36` / Android 16, `minSdk 24`, no `INTERNET` permission) with native `Downloads` export (`AndroidAPI.saveFile`) and Print / Save-PDF support.
 - **v1.1.0:** Cleared hardcoded sample center details (`name`, `code`, `project`, `district`, `monthYear`, dates), removed sample June 2024 entries and sample-loader button, set all opening (`पूर्व अवशेष`) and received stock/beneficiaries to `0`, bumped `STORAGE_KEY` to `v2`, and bumped service worker cache to `bhandar-panji-v3`.
-- **v1.2.0:** Replaced `चना दाल` (`chanaDal`) with `मसूर दाल` (`masoorDal`) across items config, KPI summary, and automatic `loadState()` migration; bumped service worker cache to `bhandar-panji-v4`.
+- **v1.2.0:** Replaced `चना दाल` with `मसूर दाल`.
+- **v1.3.0:** Removed `मसूर दाल` and restored original 17 items (`चना दाल` only, zero `avshesh` & blank center); bumped service worker cache to `bhandar-panji-v5`.
