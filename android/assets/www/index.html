@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी (ICDS - 100% Offline APK)</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#c2410c" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <style>
+    :root {
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #c2410c;
+      --primary-dark: #9a3412;
+      --primary-light: #fff7ed;
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --amber-bg: #fffbeb;
+      --indigo: #4338ca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Mangal", "Kokila", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding-bottom: 70px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Toast Notification */
+    #toastBox {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      max-width: 340px;
+      background: #065f46;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    #toastBox.error { background: #be123c; }
+
+    /* Modal */
+    #confirmModal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-light);
+    }
+    .modal-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .modal-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #c2410c, #b45309, #9a3412);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+    .header-top {
+      padding: 16px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand-meta {
+      font-size: 12px;
+      color: #ffedd5;
+      margin-top: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.25); }
+    .btn-slate { background: #e2e8f0; color: #1e293b; }
+    .btn-slate:hover { background: #cbd5e1; }
+    .btn-rose { background: #e11d48; color: #fff; }
+    .btn-rose-soft { background: #ffe4e6; color: #9f1239; }
+    .btn-amber-soft { background: #fef3c7; color: #92400e; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Navigation Tabs */
+    nav {
+      background: rgba(0, 0, 0, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .nav-tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px 0;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.92);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .tab-btn.active {
+      background: #fff;
+      color: #9a3412;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Main & Cards */
+    main {
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .text-orange { color: var(--primary); }
+    .text-emerald { color: var(--emerald); }
+    .text-indigo { color: var(--indigo); }
+    .text-rose { color: var(--rose); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 18px;
+      background: var(--primary-light);
+      border-bottom: 1px solid #fed7aa;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-header.neutral {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .card-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .badge-pill {
+      background: #ffedd5;
+      color: #9a3412;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Form Controls */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .grid-att {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .grid-att { grid-template-columns: repeat(6, 1fr); }
+    }
+    .grid-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .grid-items { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .grid-items { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .box-subtle {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #fff;
+      font-family: inherit;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+    }
+    input[readonly] {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .att-box {
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+    .att-box.rose { background: var(--rose-bg); border-color: #fecdd3; }
+    .att-box.amber { background: var(--amber-bg); border-color: #fde68a; }
+    .att-box.emerald { background: var(--emerald-bg); border-color: #a7f3d0; }
+    .att-box.purple { background: #faf5ff; border-color: #e9d5ff; }
+    .att-box.dark {
+      background: #1e293b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .att-box label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .item-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .item-name { font-size: 13px; font-weight: 700; }
+    .stock-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .stock-pill.empty { background: #e2e8f0; color: #475569; }
+    .item-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .item-input-row span {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .item-rem {
+      font-size: 11px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .form-footer {
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: center;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 6px;
+    }
+    thead th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .bg-orange-soft { background: #ffedd5 !important; color: #7c2d12 !important; }
+    .bg-amber-soft { background: #fef3c7 !important; }
+    .bg-rose-soft { background: #ffe4e6 !important; color: #881337 !important; }
+    .bg-emerald-soft { background: #d1fae5 !important; color: #064e3b !important; }
+    .bg-slate-dark { background: #e2e8f0 !important; }
+    tbody tr:hover { background: #fff7ed; }
+
+    .reg-meta-bar {
+      background: #fffbeb;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 12px;
+    }
+    @media (min-width: 768px) {
+      .reg-meta-bar { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stock-table th, .stock-table td {
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .stock-table input {
+      width: 110px;
+      padding: 6px 8px;
+    }
+
+    .ben-card {
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border-light);
+    }
+    .ben-card.pink { background: #fdf2f8; border-color: #fbcfe8; }
+    .ben-card.amber { background: #fffbeb; border-color: #fde68a; }
+    .ben-card.emerald { background: #ecfdf5; border-color: #a7f3d0; }
+    .ben-card h4 { font-size: 14px; margin-bottom: 10px; }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Box -->
+  <div id="toastBox" class="hidden">
+    <span id="toastIcon">✓</span>
+    <span id="toastMsg">संदेश</span>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="hidden">
+    <div class="modal-card">
+      <h3 id="confirmTitle">पुष्टि करें</h3>
+      <p id="confirmText">क्या आप वाकई यह कार्रवाई करना चाहते हैं?</p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" class="btn btn-slate">रद्द करें</button>
+        <button id="confirmOkBtn" class="btn btn-rose">हाँ, आगे बढ़ें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge">ICDS</div>
+          <div>
+            <div class="brand-sub">समेकित बाल विकास सेवा परियोजना (100% Offline APK)</div>
+            <h1>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी</h1>
+            <div class="brand-meta" id="headerSubtitle">केन्द्र: श्री नारायण यादव का दलान (कोड: 174) • माह: जून 2024</div>
+          </div>
+        </div>
+
+        <div class="header-actions no-print">
+          <button onclick="exportToExcel()" class="btn btn-emerald">⬇ Excel डाउनलोड (.xls)</button>
+          <button onclick="exportToCSV()" class="btn btn-glass">CSV शीट</button>
+          <button onclick="window.print()" class="btn btn-glass">प्रिंट</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="no-print">
+      <div class="container">
+        <div class="nav-tabs">
+          <button onclick="switchTab('daily')" id="tab-daily" class="tab-btn active">1. दैनिक वितरण एंट्री</button>
+          <button onclick="switchTab('register')" id="tab-register" class="tab-btn">2. पूरा रजिस्टर देखें (तालिका)</button>
+          <button onclick="switchTab('stock')" id="tab-stock" class="tab-btn">3. खाद्यान्न स्टॉक (पूर्व अवशेष व प्राप्त)</button>
+          <button onclick="switchTab('center')" id="tab-center" class="tab-btn">4. केन्द्र एवं लाभार्थी विवरण</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">कुल नामांकित लाभार्थी</div>
+        <div class="kpi-val" id="kpiTotalBeneficiaries">96</div>
+        <div class="kpi-sub text-emerald" id="kpiBeneficiaryBreakup">महिला: 16 | बच्चे: 80</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">कुल दर्ज वितरण दिवस</div>
+        <div class="kpi-val text-orange" id="kpiRecordedDays">0</div>
+        <div class="kpi-sub">लक्ष्य: <span id="kpiFeedingTarget">27</span> दिन</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">चावल शेष (किग्रा)</div>
+        <div class="kpi-val text-emerald" id="kpiRiceBalance">47.175</div>
+        <div class="kpi-sub">कुल उपलब्ध: <span id="kpiRiceTotal">47.175</span> kg</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">दालें व सोयाबीन शेष</div>
+        <div class="kpi-val text-indigo" id="kpiPulseBalance">52.600</div>
+        <div class="kpi-sub">चना दाल + चना + सोयाबीन</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: DAILY ENTRY -->
+    <section id="view-daily">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">दैनिक लाभार्थी उपस्थिति एवं राशन खर्च प्रविष्टि</div>
+            <div class="card-desc">आज का खर्च भरें — शेष स्टॉक (अवशेष) अपने आप घटकर अपडेट हो जाएगा।</div>
+          </div>
+          <span class="badge-pill">ऑफ़लाइन ऑटो-सेव चालू</span>
+        </div>
+
+        <form id="dailyEntryForm" onsubmit="saveDailyEntry(event)" class="card-body">
+          <div class="box-subtle grid-3">
+            <div>
+              <label class="field-label">दिनांक (Date) *</label>
+              <input type="date" id="entryDate" required onchange="autoSetHindiDay()" />
+            </div>
+            <div>
+              <label class="field-label">दिन (Day)</label>
+              <input type="text" id="entryDay" placeholder="जैसे: सोम, मंगल, बुध..." />
+            </div>
+            <div>
+              <label class="field-label">रेसिपी / मेनू (वैकल्पिक)</label>
+              <input type="text" id="entryRecipe" placeholder="जैसे: खिचड़ी, पुलाव, हलवा..." />
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:14px;">1. प्रतिदिन लाभान्वितों की उपस्थिति (पोषाहार प्राप्त करने वाले)</strong>
+              <button type="button" onclick="fillDefaultAttendance()" class="link-btn">नामांकित संख्या भरें</button>
+            </div>
+            <div class="grid-att">
+              <div class="att-box">
+                <label>महिलाएँ (गर्भवती/प्रसूति)</label>
+                <input type="number" min="0" id="attWomen" value="0" oninput="calcDailyAttTotal()" />
+              </div>
+              <div class="att-box rose">
+                <label class="text-rose">बच्चे 3 वर्ष से छोटे (अति कुपो.)</label>
+                <input type="number" min="0" id="attChildUnder3Red" value="0" oninput="calcDailyAttTotal()" />
+              </div>
+              <div class="att-box amber">
+                <label style="color:#92400e;">बच्चे 3 वर्ष से छोटे (अन्य)</label>
+                <input type="number" min="0" id="attChildUnder3Other" value="0" oninput="calcDailyAttTotal()" />
+              </div>
+              <div class="att-box emerald">
+                <label class="text-emerald">बच्चे 3 से 6 वर्ष तक</label>
+                <input type="number" min="0" id="attChild3to6" value="40" oninput="calcDailyAttTotal()" />
+              </div>
+              <div class="att-box purple">
+                <label style="color:#6b21a8;">किशोरी बालिका</label>
+                <input type="number" min="0" id="attKishori" value="0" oninput="calcDailyAttTotal()" />
+              </div>
+              <div class="att-box dark">
+                <span style="font-size:11px; color:#cbd5e1;">कुल उपस्थिति योग</span>
+                <span id="attTotalDisplay" style="font-size:22px; font-weight:800; margin-top:2px;">40</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+              <strong style="font-size:14px;">2. आज का खाद्यान्न खर्च (किग्रा / नग में)</strong>
+              <span style="font-size:12px; color:#64748b;">उपलब्ध स्टॉक से अधिक खर्च डालने पर चेतावनी दिखेगी</span>
+            </div>
+            <div id="dailyItemsGrid" class="grid-items"></div>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" onclick="resetDailyFormInputs()" class="btn btn-slate">फॉर्म साफ़ करें</button>
+            <button type="submit" class="btn btn-primary">रजिस्टर में सुरक्षित करें (Save Entry)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPLETE REGISTER TABLE -->
+    <section id="view-register" class="hidden">
+      <div class="card">
+        <div class="card-header neutral">
+          <div>
+            <div class="card-title">समेकित बाल विकास आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी</div>
+            <div class="card-desc">प्रत्येक सामग्री के नीचे <span class="text-rose" style="font-weight:700;">खर्च</span> एवं <span class="text-emerald" style="font-weight:700;">अवशेष</span> (किग्रा में) दर्शाया गया है।</div>
+          </div>
+          <button onclick="exportToExcel()" class="btn btn-emerald no-print">⬇ Excel (.xls) डाउनलोड करें</button>
+        </div>
+
+        <div class="reg-meta-bar">
+          <div><span style="color:#64748b;">केन्द्र:</span> <strong id="regHeaderCenter">श्री नारायण यादव का दलान (174)</strong></div>
+          <div><span style="color:#64748b;">परियोजना / जिला:</span> <strong id="regHeaderProj">हरलाखी / मधुबनी</strong></div>
+          <div><span style="color:#64748b;">माह / वर्ष:</span> <strong id="regHeaderMonth">जून 2024</strong></div>
+          <div><span style="color:#64748b;">कार्यकारी / खिलाया दिन:</span> <strong id="regHeaderDays">27 दिन / 27 दिन</strong></div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="registerTable">
+            <thead id="registerThead"></thead>
+            <tbody id="registerTbody"></tbody>
+            <tfoot id="registerTfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STOCK MANAGEMENT -->
+    <section id="view-stock" class="hidden">
+      <div class="card">
+        <div class="card-header neutral">
+          <div>
+            <div class="card-title">मासिक खाद्यान्न स्टॉक प्रविष्टि (पूर्व अवशेष एवं प्राप्त सामग्री)</div>
+            <div class="card-desc">यहाँ भरी गई मात्रा से <strong>कुल योग (पूर्व अवशेष + प्राप्त)</strong> बनता है, जिसमें से दैनिक खर्च घटता है।</div>
+          </div>
+          <button onclick="saveStockSettings()" class="btn btn-emerald">स्टॉक सुरक्षित करें</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>क्र.</th>
+                <th>खाद्यान्न सामग्री</th>
+                <th>पूर्व अवशेष (Opening)</th>
+                <th>प्राप्त (Received)</th>
+                <th class="bg-amber-soft">कुल योग (Total)</th>
+                <th class="text-rose">कुल खर्च (Spent)</th>
+                <th class="bg-emerald-soft">वर्तमान शेष (Balance)</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CENTER & BENEFICIARY DETAILS -->
+    <section id="view-center" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card">
+        <div class="card-header neutral">
+          <div class="card-title">आँगनवाड़ी केन्द्र एवं माह विवरण</div>
+          <button onclick="saveCenterAndBeneficiaries()" class="btn btn-primary">विवरण सेव करें</button>
+        </div>
+        <div class="card-body">
+          <div class="grid-3">
+            <div>
+              <label class="field-label">आँगनवाड़ी केन्द्र का नाम</label>
+              <input type="text" id="cfgCenterName" />
+            </div>
+            <div>
+              <label class="field-label">केन्द्र कोड (Code)</label>
+              <input type="text" id="cfgCenterCode" />
+            </div>
+            <div>
+              <label class="field-label">माह एवं वर्ष (Month & Year)</label>
+              <input type="text" id="cfgMonthYear" />
+            </div>
+            <div>
+              <label class="field-label">परियोजना (Project)</label>
+              <input type="text" id="cfgProject" />
+            </div>
+            <div>
+              <label class="field-label">जिला (District)</label>
+              <input type="text" id="cfgDistrict" />
+            </div>
+            <div>
+              <label class="field-label">बैंक से राशि निकासी की तिथि</label>
+              <input type="text" id="cfgBankDate" />
+            </div>
+            <div>
+              <label class="field-label">क्रय की तिथि (Purchase Date)</label>
+              <input type="text" id="cfgPurchaseDate" />
+            </div>
+            <div>
+              <label class="field-label">T.H.R तिथि</label>
+              <input type="text" id="cfgThrDate" />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div>
+                <label class="field-label">कार्यकारी दिन</label>
+                <input type="number" id="cfgWorkingDays" />
+              </div>
+              <div>
+                <label class="field-label">खिलाया गया दिन</label>
+                <input type="number" id="cfgFedDays" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header neutral">
+          <div class="card-title">नामांकित लाभान्वितों की संख्या</div>
+        </div>
+        <div class="card-body">
+          <div class="grid-3">
+            <div class="ben-card pink">
+              <h4>महिलाएँ</h4>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label">1. गर्भवती</label>
+                  <input type="number" min="0" id="benPregnant" oninput="recalcRegisteredTotals()" />
+                </div>
+                <div>
+                  <label class="field-label">2. प्रसूति</label>
+                  <input type="number" min="0" id="benLactating" oninput="recalcRegisteredTotals()" />
+                </div>
+                <div>
+                  <label class="field-label">कुल (1+2)</label>
+                  <input type="number" id="benWomenTotal" readonly />
+                </div>
+              </div>
+            </div>
+
+            <div class="ben-card amber">
+              <h4>बच्चे (3 वर्ष तक)</h4>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label">अति कुपोषित</label>
+                  <input type="number" min="0" id="benU3Red" oninput="recalcRegisteredTotals()" />
+                </div>
+                <div>
+                  <label class="field-label">अन्य</label>
+                  <input type="number" min="0" id="benU3Other" oninput="recalcRegisteredTotals()" />
+                </div>
+                <div>
+                  <label class="field-label">कुल (4+5)</label>
+                  <input type="number" id="benU3Total" readonly />
+                </div>
+              </div>
+            </div>
+
+            <div class="ben-card emerald">
+              <h4>बच्चे (3 से 6 वर्ष तक)</h4>
+              <div class="grid-3">
+                <div>
+                  <label class="field-label">किशोरी</label>
+                  <input type="number" min="0" id="benKishori" oninput="recalcRegisteredTotals()" />
+                </div>
+                <div>
+                  <label class="field-label">अन्य</label>
+                  <input type="number" min="0" id="ben3to6Other" oninput="recalcRegisteredTotals()" />
+                </div>
+                <div>
+                  <label class="field-label">कुल (7+8)</label>
+                  <input type="number" id="ben3to6Total" readonly />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <strong>कुल नामांकित जोड़ (Grand Total):</strong>
+              <span id="benGrandTotalDisplay" style="background:#0f172a; color:#fff; padding:5px 14px; border-radius:10px; font-size:18px; font-weight:800;">96</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" onclick="confirmLoadSampleJuneData()" class="btn btn-amber-soft">जून 2024 रजिस्टर डेटा लोड करें</button>
+              <button type="button" onclick="confirmClearAllData()" class="btn btn-rose-soft">सभी डेटा रीसेट करें</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'icds_anganwadi_bhandar_panji_v1';
+
+    const ITEMS_CONFIG = [
+      { id: 'rice', name: 'चावल', unit: 'kg', decimals: 3, defaultOpening: 47.175, defaultReceived: 0 },
+      { id: 'moongDal', name: 'मूंग दाल', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 0 },
+      { id: 'chanaDal', name: 'चना दाल', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 7.200 },
+      { id: 'chana', name: 'चना', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 16.200 },
+      { id: 'peanuts', name: 'मूंगफली', unit: 'kg', decimals: 3, defaultOpening: 0.600, defaultReceived: 4.800 },
+      { id: 'jaggery', name: 'गुड़', unit: 'kg', decimals: 3, defaultOpening: 0.800, defaultReceived: 8.000 },
+      { id: 'soyabean', name: 'सोयाबीन', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 29.200 },
+      { id: 'potato', name: 'आलू', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 9.600 },
+      { id: 'roastedChana', name: 'भुना चना', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 3.200 },
+      { id: 'oil', name: 'तेल', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 20.500 },
+      { id: 'greenVeg', name: 'हरी सब्जी', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 8.000 },
+      { id: 'tomato', name: 'टमाटर / पाव भाजी', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 4.000 },
+      { id: 'fruits', name: 'फल', unit: 'kg', decimals: 3, defaultOpening: 2.000, defaultReceived: 17.000 },
+      { id: 'pumpkin', name: 'कद्दू / साग', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 16.000 },
+      { id: 'salt', name: 'नमक', unit: 'kg', decimals: 3, defaultOpening: 0, defaultReceived: 3.150 },
+      { id: 'spiceMix', name: 'मसाला मिक्स', unit: 'kg', decimals: 3, defaultOpening: 0.008, defaultReceived: 1.900 },
+      { id: 'maggi', name: 'मैगी / अन्य', unit: 'pkt', decimals: 0, defaultOpening: 40, defaultReceived: 40 }
+    ];
+
+    function getDefaultState() {
+      const stock = {};
+      ITEMS_CONFIG.forEach(item => {
+        stock[item.id] = {
+          opening: item.defaultOpening,
+          received: item.defaultReceived
+        };
+      });
+
+      return {
+        center: {
+          name: 'श्री नारायण यादव का दलान',
+          code: '174',
+          monthYear: 'जून 2024',
+          project: 'हरलाखी',
+          district: 'मधुबनी',
+          bankDate: '14-06-2024',
+          purchaseDate: '14-06-2024',
+          thrDate: '15-06-2024',
+          workingDays: 27,
+          fedDays: 27
+        },
+        beneficiaries: {
+          pregnant: 11,
+          lactating: 5,
+          u3Red: 2,
+          u3Other: 38,
+          kishori: 0,
+          c3to6Other: 40
+        },
+        stock: stock,
+        entries: [
+          {
+            id: 'sample-1',
+            date: '2024-06-15',
+            day: 'शनि',
+            recipe: 'T.H.R वितरण',
+            att: { women: 16, u3Red: 2, u3Other: 38, c3to6: 40, kishori: 0 },
+            spent: {
+              rice: 11.535, moongDal: 0, chanaDal: 0, chana: 0, peanuts: 0, jaggery: 0,
+              soyabean: 26.000, potato: 0, roastedChana: 0, oil: 16.700, greenVeg: 1.000,
+              tomato: 0, fruits: 2.000, pumpkin: 0, salt: 0, spiceMix: 0.473, maggi: 0
+            }
+          },
+          {
+            id: 'sample-2',
+            date: '2024-06-17',
+            day: 'सोम',
+            recipe: 'खिचड़ी / चोखा',
+            att: { women: 0, u3Red: 0, u3Other: 0, c3to6: 40, kishori: 0 },
+            spent: {
+              rice: 2.800, moongDal: 0, chanaDal: 0.800, chana: 0, peanuts: 0.600, jaggery: 0,
+              soyabean: 0, potato: 0, roastedChana: 0, oil: 0.200, greenVeg: 1.000,
+              tomato: 0, fruits: 0, pumpkin: 0, salt: 0.100, spiceMix: 0.033, maggi: 0
+            }
+          },
+          {
+            id: 'sample-3',
+            date: '2024-06-18',
+            day: 'मंगल',
+            recipe: 'पुलाव / सब्जी',
+            att: { women: 0, u3Red: 0, u3Other: 0, c3to6: 40, kishori: 0 },
+            spent: {
+              rice: 2.800, moongDal: 0, chanaDal: 0, chana: 1.000, peanuts: 0, jaggery: 0,
+              soyabean: 0, potato: 2.400, roastedChana: 0, oil: 0.200, greenVeg: 0,
+              tomato: 1.000, fruits: 0, pumpkin: 0, salt: 0.100, spiceMix: 0.033, maggi: 0
+            }
+          }
+        ]
+      };
+    }
+
+    let appState = loadState();
+    let confirmCallback = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.center && parsed.stock && Array.isArray(parsed.entries)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error('Error loading localStorage:', e);
+      }
+      return getDefaultState();
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('डेटा सेव करने में त्रुटि हुई', true);
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastBox');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastMsg');
+      box.classList.remove('hidden', 'error');
+      if (isError) box.classList.add('error');
+      icon.textContent = isError ? '!' : '✓';
+      text.textContent = msg;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmText').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    });
+
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      if (typeof confirmCallback === 'function') confirmCallback();
+      confirmCallback = null;
+    });
+
+    function switchTab(tabName) {
+      ['daily', 'register', 'stock', 'center'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.classList.add('active');
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.classList.remove('active');
+        }
+      });
+
+      if (tabName === 'register') renderRegisterTable();
+      if (tabName === 'stock') renderStockTable();
+      if (tabName === 'daily') renderDailyItemsInputs();
+    }
+
+    function fmtQty(val, decimals = 3) {
+      const num = Number(val) || 0;
+      if (decimals === 0) return Math.round(num).toString();
+      return num.toFixed(decimals);
+    }
+
+    function getStockSummary() {
+      const summary = {};
+      ITEMS_CONFIG.forEach(item => {
+        const st = appState.stock[item.id] || { opening: 0, received: 0 };
+        const total = (Number(st.opening) || 0) + (Number(st.received) || 0);
+        let totalSpent = 0;
+        appState.entries.forEach(entry => {
+          totalSpent += Number(entry.spent?.[item.id]) || 0;
+        });
+        const balance = Math.max(0, total - totalSpent);
+        summary[item.id] = {
+          opening: Number(st.opening) || 0,
+          received: Number(st.received) || 0,
+          total,
+          spent: totalSpent,
+          balance
+        };
+      });
+      return summary;
+    }
+
+    function refreshAllUI() {
+      const c = appState.center;
+      const b = appState.beneficiaries;
+
+      document.getElementById('headerSubtitle').textContent =
+        `केन्द्र: ${c.name} (कोड: ${c.code}) • माह: ${c.monthYear}`;
+
+      const womenTotal = (Number(b.pregnant) || 0) + (Number(b.lactating) || 0);
+      const u3Total = (Number(b.u3Red) || 0) + (Number(b.u3Other) || 0);
+      const c3to6Total = (Number(b.kishori) || 0) + (Number(b.c3to6Other) || 0);
+      const grandTotal = womenTotal + u3Total + c3to6Total;
+
+      document.getElementById('kpiTotalBeneficiaries').textContent = grandTotal;
+      document.getElementById('kpiBeneficiaryBreakup').textContent = `महिला: ${womenTotal} | बच्चे: ${u3Total + c3to6Total}`;
+      document.getElementById('kpiRecordedDays').textContent = appState.entries.length;
+      document.getElementById('kpiFeedingTarget').textContent = c.fedDays || 27;
+
+      const stockSummary = getStockSummary();
+      document.getElementById('kpiRiceBalance').textContent = fmtQty(stockSummary.rice.balance, 3);
+      document.getElementById('kpiRiceTotal').textContent = fmtQty(stockSummary.rice.total, 3);
+
+      const pulseSum = stockSummary.chanaDal.balance + stockSummary.chana.balance + stockSummary.soyabean.balance;
+      document.getElementById('kpiPulseBalance').textContent = fmtQty(pulseSum, 3);
+
+      populateCenterForm();
+      renderDailyItemsInputs();
+      renderStockTable();
+      renderRegisterTable();
+    }
+
+    function autoSetHindiDay() {
+      const dateStr = document.getElementById('entryDate').value;
+      if (!dateStr) return;
+      const daysHi = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
+      const d = new Date(dateStr + 'T00:00:00');
+      if (!isNaN(d.getTime())) {
+        document.getElementById('entryDay').value = daysHi[d.getDay()];
+      }
+    }
+
+    function calcDailyAttTotal() {
+      const w = Number(document.getElementById('attWomen').value) || 0;
+      const r = Number(document.getElementById('attChildUnder3Red').value) || 0;
+      const o = Number(document.getElementById('attChildUnder3Other').value) || 0;
+      const c = Number(document.getElementById('attChild3to6').value) || 0;
+      const k = Number(document.getElementById('attKishori').value) || 0;
+      document.getElementById('attTotalDisplay').textContent = w + r + o + c + k;
+    }
+
+    function fillDefaultAttendance() {
+      const b = appState.beneficiaries;
+      document.getElementById('attWomen').value = (Number(b.pregnant) || 0) + (Number(b.lactating) || 0);
+      document.getElementById('attChildUnder3Red').value = Number(b.u3Red) || 0;
+      document.getElementById('attChildUnder3Other').value = Number(b.u3Other) || 0;
+      document.getElementById('attChild3to6').value = Number(b.c3to6Other) || 0;
+      document.getElementById('attKishori').value = Number(b.kishori) || 0;
+      calcDailyAttTotal();
+    }
+
+    function renderDailyItemsInputs() {
+      const grid = document.getElementById('dailyItemsGrid');
+      const summary = getStockSummary();
+      grid.innerHTML = '';
+
+      ITEMS_CONFIG.forEach(item => {
+        const s = summary[item.id];
+        const step = item.decimals === 0 ? '1' : '0.001';
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-top">
+            <span class="item-name">${item.name}</span>
+            <span class="stock-pill ${s.balance > 0 ? '' : 'empty'}">
+              शेष: ${fmtQty(s.balance, item.decimals)} ${item.unit}
+            </span>
+          </div>
+          <div class="item-input-row">
+            <span>आज का खर्च:</span>
+            <input type="number" step="${step}" min="0" id="spent_${item.id}" placeholder="0"
+              oninput="previewRemaining('${item.id}', ${s.balance}, ${item.decimals})" />
+          </div>
+          <div class="item-rem" id="remPreview_${item.id}">
+            खर्च के बाद शेष: <strong>${fmtQty(s.balance, item.decimals)}</strong>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function previewRemaining(itemId, currentBal, decimals) {
+      const val = Number(document.getElementById(`spent_${itemId}`).value) || 0;
+      const previewEl = document.getElementById(`remPreview_${itemId}`);
+      const nextBal = currentBal - val;
+      if (nextBal < 0) {
+        previewEl.innerHTML = `<span class="text-rose" style="font-weight:700;">चेतावनी: स्टॉक से ${fmtQty(Math.abs(nextBal), decimals)} अधिक!</span>`;
+      } else {
+        previewEl.innerHTML = `खर्च के बाद शेष: <strong class="text-emerald">${fmtQty(nextBal, decimals)}</strong>`;
+      }
+    }
+
+    function resetDailyFormInputs() {
+      ITEMS_CONFIG.forEach(item => {
+        const el = document.getElementById(`spent_${item.id}`);
+        if (el) el.value = '';
+      });
+      renderDailyItemsInputs();
+    }
+
+    function saveDailyEntry(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById('entryDate').value;
+      if (!dateVal) {
+        showToast('कृपया दिनांक चुनें', true);
+        return;
+      }
+
+      const dayVal = document.getElementById('entryDay').value.trim();
+      const recipeVal = document.getElementById('entryRecipe').value.trim();
+
+      const att = {
+        women: Number(document.getElementById('attWomen').value) || 0,
+        u3Red: Number(document.getElementById('attChildUnder3Red').value) || 0,
+        u3Other: Number(document.getElementById('attChildUnder3Other').value) || 0,
+        c3to6: Number(document.getElementById('attChild3to6').value) || 0,
+        kishori: Number(document.getElementById('attKishori').value) || 0
+      };
+
+      const spent = {};
+      ITEMS_CONFIG.forEach(item => {
+        const inputEl = document.getElementById(`spent_${item.id}`);
+        spent[item.id] = Number(inputEl?.value) || 0;
+      });
+
+      const newEntry = {
+        id: 'entry-' + Date.now(),
+        date: dateVal,
+        day: dayVal,
+        recipe: recipeVal,
+        att,
+        spent
+      };
+
+      appState.entries.push(newEntry);
+      appState.entries.sort((a, b) => a.date.localeCompare(b.date));
+
+      persistState();
+      resetDailyFormInputs();
+      refreshAllUI();
+      showToast('दैनिक प्रविष्टि रजिस्टर में सुरक्षित कर दी गई!');
+    }
+
+    function deleteEntry(entryId) {
+      openConfirm('प्रविष्टि हटाएँ?', 'क्या आप इस तारीख की वितरण प्रविष्टि को रजिस्टर से हटाना चाहते हैं?', () => {
+        appState.entries = appState.entries.filter(item => item.id !== entryId);
+        persistState();
+        refreshAllUI();
+        showToast('प्रविष्टि हटा दी गई।');
+      });
+    }
+
+    function renderStockTable() {
+      const tbody = document.getElementById('stockTableBody');
+      const summary = getStockSummary();
+      tbody.innerHTML = '';
+
+      ITEMS_CONFIG.forEach((item, idx) => {
+        const s = summary[item.id];
+        const step = item.decimals === 0 ? '1' : '0.001';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${item.name}</strong> <span style="color:#64748b; font-size:11px;">(${item.unit})</span></td>
+          <td><input type="number" step="${step}" min="0" id="stock_open_${item.id}" value="${s.opening}" /></td>
+          <td><input type="number" step="${step}" min="0" id="stock_recv_${item.id}" value="${s.received}" /></td>
+          <td class="bg-amber-soft"><strong>${fmtQty(s.total, item.decimals)}</strong></td>
+          <td class="text-rose"><strong>${fmtQty(s.spent, item.decimals)}</strong></td>
+          <td class="bg-emerald-soft"><strong>${fmtQty(s.balance, item.decimals)}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function saveStockSettings() {
+      ITEMS_CONFIG.forEach(item => {
+        const openVal = Number(document.getElementById(`stock_open_${item.id}`).value) || 0;
+        const recvVal = Number(document.getElementById(`stock_recv_${item.id}`).value) || 0;
+        appState.stock[item.id] = { opening: openVal, received: recvVal };
+      });
+      persistState();
+      refreshAllUI();
+      showToast('खाद्यान्न स्टॉक (पूर्व अवशेष एवं प्राप्त) अपडेट हो गया!');
+    }
+
+    function renderRegisterTable() {
+      const c = appState.center;
+      document.getElementById('regHeaderCenter').textContent = `${c.name} (कोड: ${c.code})`;
+      document.getElementById('regHeaderProj').textContent = `${c.project} / ${c.district}`;
+      document.getElementById('regHeaderMonth').textContent = c.monthYear;
+      document.getElementById('regHeaderDays').textContent = `${c.workingDays} दिन / ${c.fedDays} दिन`;
+
+      const thead = document.getElementById('registerThead');
+      const tbody = document.getElementById('registerTbody');
+      const tfoot = document.getElementById('registerTfoot');
+
+      let r1 = `
+        <tr>
+          <th rowspan="5" class="bg-slate-dark" style="min-width:95px;">दिनांक / दिन</th>
+          <th colspan="6" class="bg-orange-soft">प्रतिदिन लाभान्वितों की उपस्थिति</th>
+      `;
+      ITEMS_CONFIG.forEach(item => {
+        r1 += `<th colspan="2" class="bg-amber-soft" style="min-width:110px;">${item.name}</th>`;
+      });
+      r1 += `<th rowspan="5" class="bg-slate-dark no-print">हटाएँ</th></tr>`;
+
+      let r2 = `
+        <tr>
+          <th rowspan="4">महिलाएँ<br><span style="font-size:10px; font-weight:400;">गर्भ/प्रसूति</span></th>
+          <th colspan="2" rowspan="3">बच्चे 3 वर्ष से छोटे</th>
+          <th rowspan="4">बच्चे 3 से<br>6 वर्ष</th>
+          <th rowspan="4">किशोरी<br>बालिका</th>
+          <th rowspan="4" class="bg-slate-dark">कुल<br>योग</th>
+      `;
+      ITEMS_CONFIG.forEach(item => {
+        const op = appState.stock[item.id]?.opening || 0;
+        r2 += `<th colspan="2" style="background:#fff; font-size:10px; font-weight:400;">पूर्व अवशेष: <strong>${fmtQty(op, item.decimals)}</strong></th>`;
+      });
+      r2 += `</tr>`;
+
+      let r3 = `<tr>`;
+      ITEMS_CONFIG.forEach(item => {
+        const rc = appState.stock[item.id]?.received || 0;
+        r3 += `<th colspan="2" style="background:#fff; font-size:10px; font-weight:400;">प्राप्त: <strong>${fmtQty(rc, item.decimals)}</strong></th>`;
+      });
+      r3 += `</tr>`;
+
+      let r4 = `<tr>`;
+      ITEMS_CONFIG.forEach(item => {
+        const st = appState.stock[item.id] || { opening: 0, received: 0 };
+        const tot = (Number(st.opening) || 0) + (Number(st.received) || 0);
+        r4 += `<th colspan="2" class="bg-amber-soft" style="font-size:10px;">कुल योग: ${fmtQty(tot, item.decimals)}</th>`;
+      });
+      r4 += `</tr>`;
+
+      let r5 = `
+        <tr>
+          <th class="bg-rose-soft" style="font-size:10px;">अति कुपो.</th>
+          <th class="bg-amber-soft" style="font-size:10px;">अन्य</th>
+      `;
+      ITEMS_CONFIG.forEach(() => {
+        r5 += `
+          <th class="bg-rose-soft" style="font-size:10px;">खर्च</th>
+          <th class="bg-emerald-soft" style="font-size:10px;">अवशेष</th>
+        `;
+      });
+      r5 += `</tr>`;
+
+      thead.innerHTML = r1 + r2 + r3 + r4 + r5;
+
+      const runningBal = {};
+      const totalSpentCol = {};
+      ITEMS_CONFIG.forEach(item => {
+        const st = appState.stock[item.id] || { opening: 0, received: 0 };
+        runningBal[item.id] = (Number(st.opening) || 0) + (Number(st.received) || 0);
+        totalSpentCol[item.id] = 0;
+      });
+
+      let attSums = { women: 0, u3Red: 0, u3Other: 0, c3to6: 0, kishori: 0, total: 0 };
+      tbody.innerHTML = '';
+
+      if (appState.entries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${8 + ITEMS_CONFIG.length * 2}" style="padding:24px; color:#64748b;">अभी तक कोई दैनिक प्रविष्टि दर्ज नहीं की गई है। "दैनिक वितरण एंट्री" टैब से प्रविष्टि जोड़ें।</td></tr>`;
+      } else {
+        appState.entries.forEach(entry => {
+          const a = entry.att || {};
+          const rowAttTotal = (a.women || 0) + (a.u3Red || 0) + (a.u3Other || 0) + (a.c3to6 || 0) + (a.kishori || 0);
+
+          attSums.women += a.women || 0;
+          attSums.u3Red += a.u3Red || 0;
+          attSums.u3Other += a.u3Other || 0;
+          attSums.c3to6 += a.c3to6 || 0;
+          attSums.kishori += a.kishori || 0;
+          attSums.total += rowAttTotal;
+
+          const parts = entry.date.split('-');
+          const formattedDate = parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : entry.date;
+
+          let rowHtml = `
+            <tr>
+              <td style="text-align:left; font-weight:700; white-space:nowrap; background:#f8fafc;">
+                <div>${formattedDate}</div>
+                <div style="font-size:10px; color:#64748b; font-weight:400;">${entry.day || ''} ${entry.recipe ? '• ' + entry.recipe : ''}</div>
+              </td>
+              <td>${a.women || '-'}</td>
+              <td>${a.u3Red || '-'}</td>
+              <td>${a.u3Other || '-'}</td>
+              <td><strong>${a.c3to6 || '-'}</strong></td>
+              <td>${a.kishori || '-'}</td>
+              <td class="bg-slate-dark"><strong>${rowAttTotal}</strong></td>
+          `;
+
+          ITEMS_CONFIG.forEach(item => {
+            const sp = Number(entry.spent?.[item.id]) || 0;
+            runningBal[item.id] = runningBal[item.id] - sp;
+            totalSpentCol[item.id] += sp;
+
+            const spDisplay = sp > 0 ? fmtQty(sp, item.decimals) : '-';
+            const balDisplay = fmtQty(runningBal[item.id], item.decimals);
+            const balStyle = runningBal[item.id] < 0 ? 'color:#be123c; font-weight:700;' : 'color:#065f46; font-weight:600;';
+
+            rowHtml += `
+              <td class="text-rose">${spDisplay}</td>
+              <td style="${balStyle} background:#f0fdf4;">${balDisplay}</td>
+            `;
+          });
+
+          rowHtml += `
+            <td class="no-print">
+              <button onclick="deleteEntry('${entry.id}')" style="background:none; border:none; color:#be123c; font-weight:800; cursor:pointer; padding:4px 8px;" title="हटाएँ">✕</button>
+            </td>
+          </tr>`;
+
+          tbody.insertAdjacentHTML('beforeend', rowHtml);
+        });
+      }
+
+      let footHtml = `
+        <tr style="font-weight:800; background:#f1f5f9;">
+          <td class="bg-slate-dark">कुल योग</td>
+          <td>${attSums.women}</td>
+          <td>${attSums.u3Red}</td>
+          <td>${attSums.u3Other}</td>
+          <td>${attSums.c3to6}</td>
+          <td>${attSums.kishori}</td>
+          <td class="bg-slate-dark">${attSums.total}</td>
+      `;
+
+      ITEMS_CONFIG.forEach(item => {
+        footHtml += `
+          <td class="text-rose">${fmtQty(totalSpentCol[item.id], item.decimals)}</td>
+          <td class="bg-emerald-soft">${fmtQty(runningBal[item.id], item.decimals)}</td>
+        `;
+      });
+      footHtml += `<td class="no-print"></td></tr>`;
+      tfoot.innerHTML = footHtml;
+    }
+
+    function populateCenterForm() {
+      const c = appState.center;
+      const b = appState.beneficiaries;
+
+      document.getElementById('cfgCenterName').value = c.name || '';
+      document.getElementById('cfgCenterCode').value = c.code || '';
+      document.getElementById('cfgMonthYear').value = c.monthYear || '';
+      document.getElementById('cfgProject').value = c.project || '';
+      document.getElementById('cfgDistrict').value = c.district || '';
+      document.getElementById('cfgBankDate').value = c.bankDate || '';
+      document.getElementById('cfgPurchaseDate').value = c.purchaseDate || '';
+      document.getElementById('cfgThrDate').value = c.thrDate || '';
+      document.getElementById('cfgWorkingDays').value = c.workingDays || 27;
+      document.getElementById('cfgFedDays').value = c.fedDays || 27;
+
+      document.getElementById('benPregnant').value = b.pregnant || 0;
+      document.getElementById('benLactating').value = b.lactating || 0;
+      document.getElementById('benU3Red').value = b.u3Red || 0;
+      document.getElementById('benU3Other').value = b.u3Other || 0;
+      document.getElementById('benKishori').value = b.kishori || 0;
+      document.getElementById('ben3to6Other').value = b.c3to6Other || 0;
+
+      recalcRegisteredTotals();
+    }
+
+    function recalcRegisteredTotals() {
+      const p = Number(document.getElementById('benPregnant').value) || 0;
+      const l = Number(document.getElementById('benLactating').value) || 0;
+      const u3r = Number(document.getElementById('benU3Red').value) || 0;
+      const u3o = Number(document.getElementById('benU3Other').value) || 0;
+      const k = Number(document.getElementById('benKishori').value) || 0;
+      const c3o = Number(document.getElementById('ben3to6Other').value) || 0;
+
+      const wTot = p + l;
+      const u3Tot = u3r + u3o;
+      const c3Tot = k + c3o;
+      const gTot = wTot + u3Tot + c3Tot;
+
+      document.getElementById('benWomenTotal').value = wTot;
+      document.getElementById('benU3Total').value = u3Tot;
+      document.getElementById('ben3to6Total').value = c3Tot;
+      document.getElementById('benGrandTotalDisplay').textContent = gTot;
+    }
+
+    function saveCenterAndBeneficiaries() {
+      appState.center = {
+        name: document.getElementById('cfgCenterName').value.trim(),
+        code: document.getElementById('cfgCenterCode').value.trim(),
+        monthYear: document.getElementById('cfgMonthYear').value.trim(),
+        project: document.getElementById('cfgProject').value.trim(),
+        district: document.getElementById('cfgDistrict').value.trim(),
+        bankDate: document.getElementById('cfgBankDate').value.trim(),
+        purchaseDate: document.getElementById('cfgPurchaseDate').value.trim(),
+        thrDate: document.getElementById('cfgThrDate').value.trim(),
+        workingDays: Number(document.getElementById('cfgWorkingDays').value) || 0,
+        fedDays: Number(document.getElementById('cfgFedDays').value) || 0
+      };
+
+      appState.beneficiaries = {
+        pregnant: Number(document.getElementById('benPregnant').value) || 0,
+        lactating: Number(document.getElementById('benLactating').value) || 0,
+        u3Red: Number(document.getElementById('benU3Red').value) || 0,
+        u3Other: Number(document.getElementById('benU3Other').value) || 0,
+        kishori: Number(document.getElementById('benKishori').value) || 0,
+        c3to6Other: Number(document.getElementById('ben3to6Other').value) || 0
+      };
+
+      persistState();
+      refreshAllUI();
+      showToast('केन्द्र एवं लाभार्थी विवरण सुरक्षित कर लिया गया!');
+    }
+
+    function confirmLoadSampleJuneData() {
+      openConfirm('जून 2024 रजिस्टर डेटा लोड करें?', 'इससे वर्तमान डेटा हटकर फोटो वाला जून 2024 (कोड 174) सैंपल डेटा लोड हो जाएगा।', () => {
+        appState = getDefaultState();
+        persistState();
+        refreshAllUI();
+        showToast('जून 2024 सैंपल डेटा लोड हो गया।');
+      });
+    }
+
+    function confirmClearAllData() {
+      openConfirm('सभी प्रविष्टियाँ साफ़ करें?', 'क्या आप सभी दैनिक प्रविष्टियाँ और स्टॉक शून्य करना चाहते हैं?', () => {
+        appState.entries = [];
+        ITEMS_CONFIG.forEach(item => {
+          appState.stock[item.id] = { opening: 0, received: 0 };
+        });
+        persistState();
+        refreshAllUI();
+        showToast('सभी डेटा रीसेट कर दिया गया।');
+      });
+    }
+
+    // Android WebView-compatible download handler (Base64 Data URI + Native Bridge + Web Share fallback)
+    function triggerWebViewDownload(content, mimeType, fileName) {
+      // 1. Native Android WebView bridge (e.g., HTML to APK Builder window.AndroidAPI)
+      if (window.AndroidAPI && typeof window.AndroidAPI.saveFile === 'function') {
+        window.AndroidAPI.saveFile(fileName, content);
+        showToast('फ़ाइल सेव हो गई: ' + fileName);
+        return;
+      }
+
+      // 2. Base64 Data URI (works inside Android WebViews where blob: URLs fail)
+      try {
+        const base64Data = btoa(unescape(encodeURIComponent('\ufeff' + content)));
+        const dataUrl = `data:${mimeType};base64,${base64Data}`;
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('डाउनलोड शुरू हो गया: ' + fileName);
+      } catch (err) {
+        // 3. Android Native Share Sheet fallback (Save to Files / Drive / WhatsApp)
+        if (navigator.share) {
+          const file = new File(['\ufeff' + content], fileName, { type: mimeType });
+          navigator.share({ files: [file], title: fileName }).catch(() => {});
+        } else {
+          showToast('कृपया ऐप सेटिंग्स में File Download अनुमति चालू करें', true);
+        }
+      }
+    }
+
+    function exportToExcel() {
+      renderRegisterTable();
+      const c = appState.center;
+      const tableClone = document.getElementById('registerTable').cloneNode(true);
+      tableClone.querySelectorAll('.no-print').forEach(el => el.remove());
+
+      const htmlContent = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"></head>
+        <body>
+          <h3>समेकित बाल विकास आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी</h3>
+          <p><strong>केन्द्र:</strong> ${c.name} (कोड: ${c.code}) | <strong>परियोजना:</strong> ${c.project} | <strong>जिला:</strong> ${c.district} | <strong>माह:</strong> ${c.monthYear}</p>
+          <p><strong>बैंक निकासी तिथि:</strong> ${c.bankDate} | <strong>क्रय तिथि:</strong> ${c.purchaseDate} | <strong>T.H.R तिथि:</strong> ${c.thrDate} | <strong>कार्यकारी दिन:</strong> ${c.workingDays} | <strong>खिलाया गया दिन:</strong> ${c.fedDays}</p>
+          ${tableClone.outerHTML}
+        </body>
+        </html>
+      `;
+
+      const fileName = `Anganwadi_Bhandar_Panji_${c.code || '174'}_${c.monthYear.replace(/\s+/g, '_')}.xls`;
+      triggerWebViewDownload(htmlContent, 'application/vnd.ms-excel', fileName);
+    }
+
+    function exportToCSV() {
+      const headers = [
+        'दिनांक', 'दिन', 'रेसिपी',
+        'महिलाएँ (गर्भवती/प्रसूति)', 'बच्चे <3 वर्ष (अति कुपोषित)', 'बच्चे <3 वर्ष (अन्य)', 'बच्चे 3-6 वर्ष', 'किशोरी बालिका', 'कुल उपस्थिति'
+      ];
+      ITEMS_CONFIG.forEach(item => {
+        headers.push(`${item.name} (खर्च)`);
+        headers.push(`${item.name} (अवशेष)`);
+      });
+
+      const runningBal = {};
+      ITEMS_CONFIG.forEach(item => {
+        const st = appState.stock[item.id] || { opening: 0, received: 0 };
+        runningBal[item.id] = (Number(st.opening) || 0) + (Number(st.received) || 0);
+      });
+
+      const rows = [headers.join(',')];
+
+      appState.entries.forEach(entry => {
+        const a = entry.att || {};
+        const totAtt = (a.women || 0) + (a.u3Red || 0) + (a.u3Other || 0) + (a.c3to6 || 0) + (a.kishori || 0);
+        const row = [
+          `"${entry.date}"`, `"${entry.day || ''}"`, `"${entry.recipe || ''}"`,
+          a.women || 0, a.u3Red || 0, a.u3Other || 0, a.c3to6 || 0, a.kishori || 0, totAtt
+        ];
+
+        ITEMS_CONFIG.forEach(item => {
+          const sp = Number(entry.spent?.[item.id]) || 0;
+          runningBal[item.id] -= sp;
+          row.push(fmtQty(sp, item.decimals));
+          row.push(fmtQty(runningBal[item.id], item.decimals));
+        });
+
+        rows.push(row.join(','));
+      });
+
+      const fileName = `Anganwadi_Register_${appState.center.code || '174'}.csv`;
+      triggerWebViewDownload(rows.join('\n'), 'text/csv', fileName);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const todayIso = new Date().toISOString().split('T')[0];
+      document.getElementById('entryDate').value = todayIso;
+      autoSetHindiDay();
+      refreshAllUI();
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
