@@ -50,5 +50,5 @@ This app is an independent, unofficial productivity tool for personal record-kee
 - `screenshot-1-daily.png` & `screenshot-2-register.png` — Verified landscape previews (`1280×720` PNG) *(Note: for Play Store phone screenshots, also capture 2–4 vertical screenshots directly on your Android phone after installing the APK.)*
 
 ## Files to Upload
-- **Google Play Store:** Upload `Anganwadi_Bhandar_Panji_v1.3.0.aab` (`versionCode 4`, `targetSdkVersion 36` / Android 16)
-- **PhonePe Appstore / Other Free Stores:** Upload `Anganwadi_Bhandar_Panji_v1.3.0.apk` (or `app.apk`, or `.aab` if supported)
+- **Google Play Store:** Upload `Anganwadi_Bhandar_Panji_v1.4.0.aab` (`versionCode 5`, `targetSdkVersion 36` / Android 16)
+- **PhonePe Appstore / Other Free Stores:** Upload `Anganwadi_Bhandar_Panji_v1.4.0.apk` (or `app.apk`, or `.aab` if supported)
