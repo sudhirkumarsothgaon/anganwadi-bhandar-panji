@@ -490,6 +490,302 @@
       font-family: inherit;
     }
 
+    /* Auto-Calculator Bar (Tab 1) */
+    .auto-calc-bar {
+      background: linear-gradient(135deg, #eef2ff, #fff7ed);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .auto-calc-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #312e81;
+      cursor: pointer;
+    }
+    .auto-calc-toggle input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #4338ca;
+      cursor: pointer;
+    }
+    .auto-calc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-indigo { background: #4338ca; color: #fff; }
+    .btn-indigo:hover { background: #3730a3; }
+    .btn-indigo-soft { background: #e0e7ff; color: #312e81; }
+    .btn-indigo-soft:hover { background: #c7d2fe; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+
+    .item-card.auto-filled {
+      border-color: #818cf8;
+      background: #f5f3ff;
+    }
+    .item-rate-hint {
+      font-size: 10px;
+      color: #4338ca;
+      font-weight: 600;
+    }
+
+    /* Calculator Hub Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .sub-tab-btn {
+      flex: 1 1 180px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: #334155;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .sub-tab-btn:hover { background: #ffedd5; color: #9a3412; }
+    .sub-tab-btn.active {
+      background: linear-gradient(135deg, #c2410c, #b45309);
+      color: #fff;
+      border-color: #9a3412;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.25);
+    }
+
+    .calc-table th, .calc-table td {
+      padding: 8px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .calc-table td.name-col, .calc-table th.name-col {
+      text-align: left;
+      min-width: 120px;
+      white-space: nowrap;
+    }
+    .calc-table input[type="number"] {
+      width: 78px;
+      padding: 6px 6px;
+      font-size: 13px;
+      text-align: right;
+    }
+    .calc-table.bill-table input[type="number"] {
+      width: 104px;
+    }
+
+    .calc-info-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .calc-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .calc-kpi-row { grid-template-columns: repeat(4, 1fr); }
+    }
+    .calc-kpi {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .calc-kpi.indigo { background: #eef2ff; border-color: #c7d2fe; }
+    .calc-kpi.emerald { background: #ecfdf5; border-color: #a7f3d0; }
+    .calc-kpi.rose { background: #fff1f2; border-color: #fecdd3; }
+    .calc-kpi.amber { background: #fffbeb; border-color: #fde68a; }
+    .calc-kpi .k-lbl { font-size: 11px; color: #475569; font-weight: 600; }
+    .calc-kpi .k-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+
+    .bill-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    @media (min-width: 640px) {
+      .bill-summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .bill-summary-grid { grid-template-columns: repeat(5, 1fr); align-items: end; }
+    }
+    .bill-total-box {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .bill-total-box .lbl { font-size: 11px; color: #cbd5e1; }
+    .bill-total-box .val { font-size: 20px; font-weight: 800; }
+
+    .grid-att-calc {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .grid-att-calc { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    /* Floating Quick Calculator Button */
+    #fabCalcBtn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 70;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4338ca, #3730a3);
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(55, 48, 163, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    #fabCalcBtn:active { transform: scale(0.95); }
+
+    /* Quick Calculator Modal */
+    #quickCalcModal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .qcalc-card {
+      background: #fff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+    .qcalc-head {
+      background: linear-gradient(135deg, #312e81, #4338ca);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .qcalc-head h3 { font-size: 15px; font-weight: 700; }
+    .qcalc-close {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qcalc-screen {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 16px;
+      text-align: right;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .qcalc-expr {
+      font-size: 14px;
+      color: #94a3b8;
+      word-break: break-all;
+      min-height: 20px;
+    }
+    .qcalc-res {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      word-break: break-all;
+    }
+    .qcalc-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .qcalc-tool-btn {
+      flex: 1 1 auto;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .qcalc-tool-btn:hover { background: #e0e7ff; border-color: #818cf8; color: #312e81; }
+    .qcalc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .qcalc-key {
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 12px;
+      height: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .qcalc-key:active { transform: scale(0.95); }
+    .qcalc-key.op { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .qcalc-key.fn { background: #e2e8f0; color: #1e293b; }
+    .qcalc-key.eq { background: #4338ca; color: #fff; border-color: #3730a3; }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; padding: 0; }
@@ -517,6 +813,51 @@
     </div>
   </div>
 
+  <!-- Quick Math Calculator Modal -->
+  <div id="quickCalcModal" class="hidden no-print" onclick="handleQuickCalcBackdrop(event)">
+    <div class="qcalc-card">
+      <div class="qcalc-head">
+        <h3>🧮 क्विक कैलकुलेटर (ग्राम ↔ किग्रा)</h3>
+        <button type="button" class="qcalc-close" onclick="closeQuickCalc()" aria-label="बंद करें">✕</button>
+      </div>
+      <div class="qcalc-screen">
+        <div class="qcalc-expr" id="qcalcExpr"></div>
+        <div class="qcalc-res" id="qcalcRes">0</div>
+      </div>
+      <div class="qcalc-tools">
+        <button type="button" class="qcalc-tool-btn" onclick="quickCalcConvert('g2kg')" title="ग्राम से किग्रा (÷ 1000)">g → kg (÷1000)</button>
+        <button type="button" class="qcalc-tool-btn" onclick="quickCalcConvert('kg2g')" title="किग्रा से ग्राम (× 1000)">kg → g (×1000)</button>
+        <button type="button" class="qcalc-tool-btn" onclick="copyQuickCalcResult()">कॉपी करें</button>
+      </div>
+      <div class="qcalc-grid">
+        <button type="button" class="qcalc-key fn" onclick="qcalcAction('C')">C</button>
+        <button type="button" class="qcalc-key fn" onclick="qcalcAction('back')">⌫</button>
+        <button type="button" class="qcalc-key op" onclick="qcalcInput('%')">%</button>
+        <button type="button" class="qcalc-key op" onclick="qcalcInput('/')">÷</button>
+
+        <button type="button" class="qcalc-key" onclick="qcalcInput('7')">7</button>
+        <button type="button" class="qcalc-key" onclick="qcalcInput('8')">8</button>
+        <button type="button" class="qcalc-key" onclick="qcalcInput('9')">9</button>
+        <button type="button" class="qcalc-key op" onclick="qcalcInput('*')">×</button>
+
+        <button type="button" class="qcalc-key" onclick="qcalcInput('4')">4</button>
+        <button type="button" class="qcalc-key" onclick="qcalcInput('5')">5</button>
+        <button type="button" class="qcalc-key" onclick="qcalcInput('6')">6</button>
+        <button type="button" class="qcalc-key op" onclick="qcalcInput('-')">−</button>
+
+        <button type="button" class="qcalc-key" onclick="qcalcInput('1')">1</button>
+        <button type="button" class="qcalc-key" onclick="qcalcInput('2')">2</button>
+        <button type="button" class="qcalc-key" onclick="qcalcInput('3')">3</button>
+        <button type="button" class="qcalc-key op" onclick="qcalcInput('+')">+</button>
+
+        <button type="button" class="qcalc-key" onclick="qcalcInput('00')">00</button>
+        <button type="button" class="qcalc-key" onclick="qcalcInput('0')">0</button>
+        <button type="button" class="qcalc-key" onclick="qcalcInput('.')">.</button>
+        <button type="button" class="qcalc-key eq" onclick="qcalcAction('=')">=</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Header -->
   <header>
     <div class="container">
@@ -531,6 +872,7 @@
         </div>
 
         <div class="header-actions no-print">
+          <button type="button" onclick="openQuickCalc()" class="btn btn-indigo">🧮 कैलकुलेटर</button>
           <button onclick="exportToExcel()" class="btn btn-emerald">⬇ Excel डाउनलोड (.xls)</button>
           <button onclick="exportToCSV()" class="btn btn-glass">CSV शीट</button>
           <button onclick="window.print()" class="btn btn-glass">प्रिंट</button>
@@ -545,6 +887,7 @@
           <button onclick="switchTab('register')" id="tab-register" class="tab-btn">2. पूरा रजिस्टर देखें (तालिका)</button>
           <button onclick="switchTab('stock')" id="tab-stock" class="tab-btn">3. खाद्यान्न स्टॉक (पूर्व अवशेष व प्राप्त)</button>
           <button onclick="switchTab('center')" id="tab-center" class="tab-btn">4. केन्द्र एवं लाभार्थी विवरण</button>
+          <button onclick="switchTab('calc')" id="tab-calc" class="tab-btn">5. ऑटो कैलकुलेटर (राशन/बिल/माह)</button>
         </div>
       </div>
     </nav>
@@ -637,6 +980,17 @@
             </div>
           </div>
 
+          <div class="auto-calc-bar">
+            <label class="auto-calc-toggle">
+              <input type="checkbox" id="autoCalcToggle" onchange="toggleAutoCalc(this.checked)" />
+              <span>⚡ ऑटो कैलकुलेटर: उपस्थिति बदलते ही राशन खर्च अपने-आप भरें</span>
+            </label>
+            <div class="auto-calc-actions">
+              <button type="button" onclick="applyAutoCalcToDaily(true)" class="btn btn-indigo btn-sm">⚡ अभी खर्च ऑटो-भरें</button>
+              <button type="button" onclick="openCalcSection('rates')" class="btn btn-indigo-soft btn-sm">⚙ ग्राम दर सेट करें</button>
+            </div>
+          </div>
+
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
               <strong style="font-size:14px;">2. आज का खाद्यान्न खर्च (किग्रा / नग में)</strong>
@@ -689,7 +1043,10 @@
             <div class="card-title">मासिक खाद्यान्न स्टॉक प्रविष्टि (पूर्व अवशेष एवं प्राप्त सामग्री)</div>
             <div class="card-desc">यहाँ भरी गई मात्रा से <strong>कुल योग (पूर्व अवशेष + प्राप्त)</strong> बनता है, जिसमें से दैनिक खर्च घटता है।</div>
           </div>
-          <button onclick="saveStockSettings()" class="btn btn-emerald">स्टॉक सुरक्षित करें</button>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button onclick="openCalcSection('bill', 'received')" class="btn btn-indigo-soft">₹ खरीद बिल निकालें</button>
+            <button onclick="saveStockSettings()" class="btn btn-emerald">स्टॉक सुरक्षित करें</button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -840,7 +1197,224 @@
       </div>
     </section>
 
+    <!-- TAB 5: AUTO CALCULATORS HUB -->
+    <section id="view-calc" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+      <div class="sub-tabs no-print">
+        <button type="button" id="subtab-rates" class="sub-tab-btn active" onclick="switchCalcSection('rates')">
+          1. राशन दर सेटिंग (ग्राम/लाभार्थी)
+        </button>
+        <button type="button" id="subtab-monthly" class="sub-tab-btn" onclick="switchCalcSection('monthly')">
+          2. मासिक आवश्यकता एवं कमी
+        </button>
+        <button type="button" id="subtab-bill" class="sub-tab-btn" onclick="switchCalcSection('bill')">
+          3. लागत / खरीद बिल (₹)
+        </button>
+      </div>
+
+      <!-- SUB-VIEW 5A: PER-BENEFICIARY RATION RATES -->
+      <div id="calc-sec-rates" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">प्रति लाभार्थी दैनिक राशन दर सेटिंग (Ration Auto-Calculator)</div>
+            <div class="card-desc">एक बार अपने राज्य/केन्द्र की ग्राम दर भरकर सेव करें — फिर 'दैनिक वितरण एंट्री' में उपस्थिति डालते ही खर्च अपने-आप निकलेगा।</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+            <button type="button" onclick="confirmResetRationRates()" class="btn btn-rose-soft btn-sm">सभी दरें 0 करें</button>
+            <button type="button" onclick="saveRationRates()" class="btn btn-emerald">दरें सुरक्षित करें</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="calc-info-banner">
+            <strong>इकाई निर्देश:</strong> किलोग्राम (<code>kg</code>) वाली सामग्रियों के लिए प्रति लाभार्थी दर <strong>ग्राम (g)</strong> में भरें — जैसे <code>80</code> डालने पर ऐप अपने-आप <code>0.080 kg</code> कैलकुलेट करेगा। <strong>मैगी / अन्य (pkt)</strong> के लिए पैकेट संख्या भरें।
+            <br />सभी डिफ़ॉल्ट दरें <code>0</code> रखी गई हैं ताकि आप अपने राज्य के लागू ICDS नियम के अनुसार सटीक दर सेट कर सकें।
+          </div>
+
+          <div class="table-wrap">
+            <table class="calc-table">
+              <thead>
+                <tr>
+                  <th>क्र.</th>
+                  <th class="name-col">खाद्यान्न सामग्री</th>
+                  <th>महिलाएँ<br><span style="font-size:10px; font-weight:400;">गर्भ/प्रसूति</span></th>
+                  <th class="bg-rose-soft">&lt;3 वर्ष<br><span style="font-size:10px; font-weight:400;">अति कुपो.</span></th>
+                  <th class="bg-amber-soft">&lt;3 वर्ष<br><span style="font-size:10px; font-weight:400;">अन्य</span></th>
+                  <th class="bg-emerald-soft">3 से 6 वर्ष<br><span style="font-size:10px; font-weight:400;">बच्चे</span></th>
+                  <th style="background:#faf5ff; color:#6b21a8;">किशोरी<br><span style="font-size:10px; font-weight:400;">बालिका</span></th>
+                  <th class="bg-slate-dark">नामांकित हेतु<br><span style="font-size:10px; font-weight:400;">1 दिन की खपत</span></th>
+                </tr>
+              </thead>
+              <tbody id="rationRatesTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="form-footer no-print">
+            <span style="font-size:12px; color:#475569;">दर भरने के बाद <strong>दरें सुरक्षित करें</strong> दबाएँ (बदलाव ऑफ़लाइन सेव रहेंगे)।</span>
+            <button type="button" onclick="applyAndGoToDaily()" class="btn btn-indigo">⚡ टैब 1 में ऑटो-खर्च लागू करें</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 5B: MONTHLY REQUIREMENT CALCULATOR -->
+      <div id="calc-sec-monthly" class="card hidden">
+        <div class="card-header neutral">
+          <div>
+            <div class="card-title">मासिक खाद्यान्न आवश्यकता एवं स्टॉक कमी कैलकुलेटर</div>
+            <div class="card-desc">लाभार्थी संख्या × खिलाए जाने वाले दिन × ग्राम दर से पूरे माह की ज़रूरी मात्रा और उपलब्ध स्टॉक से कमी की जाँच करें।</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+            <button type="button" onclick="loadRegisteredIntoMonthly()" class="btn btn-slate btn-sm">नामांकित संख्या लाएँ</button>
+            <button type="button" onclick="exportMonthlyCSV()" class="btn btn-emerald btn-sm">⬇ मासिक CSV</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="box-subtle">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong style="font-size:13px;">गणना के लिए दिन एवं लाभार्थी संख्या (बदलकर जाँच सकते हैं)</strong>
+              <span style="font-size:11px; color:#64748b;">यहाँ बदलने से केन्द्र का मूल रिकॉर्ड नहीं बदलेगा</span>
+            </div>
+            <div class="grid-att-calc">
+              <div class="att-box" style="background:#eef2ff; border-color:#c7d2fe;">
+                <label style="color:#312e81;">कुल दिन (Days)</label>
+                <input type="number" min="1" max="31" id="mDays" value="25" oninput="renderMonthlyCalc()" />
+              </div>
+              <div class="att-box">
+                <label>महिलाएँ</label>
+                <input type="number" min="0" id="mWomen" value="0" oninput="renderMonthlyCalc()" />
+              </div>
+              <div class="att-box rose">
+                <label class="text-rose">&lt;3 अति कुपो.</label>
+                <input type="number" min="0" id="mU3Red" value="0" oninput="renderMonthlyCalc()" />
+              </div>
+              <div class="att-box amber">
+                <label style="color:#92400e;">&lt;3 अन्य</label>
+                <input type="number" min="0" id="mU3Other" value="0" oninput="renderMonthlyCalc()" />
+              </div>
+              <div class="att-box emerald">
+                <label class="text-emerald">3 से 6 वर्ष</label>
+                <input type="number" min="0" id="mC3to6" value="0" oninput="renderMonthlyCalc()" />
+              </div>
+              <div class="att-box purple">
+                <label style="color:#6b21a8;">किशोरी बालिका</label>
+                <input type="number" min="0" id="mKishori" value="0" oninput="renderMonthlyCalc()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-kpi-row">
+            <div class="calc-kpi indigo">
+              <div class="k-lbl">कुल लाभार्थी × दिन</div>
+              <div class="k-val text-indigo" id="mKpiBenDays">0</div>
+            </div>
+            <div class="calc-kpi rose">
+              <div class="k-lbl">कमी वाली सामग्रियाँ</div>
+              <div class="k-val text-rose" id="mKpiShortCount">0</div>
+            </div>
+            <div class="calc-kpi amber">
+              <div class="k-lbl">कुल आवश्यकता अनुमानित लागत</div>
+              <div class="k-val text-orange" id="mKpiTotalCost">₹0.00</div>
+            </div>
+            <div class="calc-kpi emerald">
+              <div class="k-lbl">केवल कमी खरीद लागत</div>
+              <div class="k-val text-emerald" id="mKpiShortCost">₹0.00</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="calc-table">
+              <thead>
+                <tr>
+                  <th>क्र.</th>
+                  <th class="name-col">खाद्यान्न सामग्री</th>
+                  <th>1 दिन की खपत</th>
+                  <th class="bg-amber-soft">माह की आवश्यकता</th>
+                  <th>वर्तमान शेष स्टॉक</th>
+                  <th>स्थिति (कमी / अधिक)</th>
+                  <th>अनुमानित लागत (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyCalcTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="form-footer no-print">
+            <span style="font-size:12px; color:#475569;">लागत गणना के लिए 'लागत / खरीद बिल' टैब में प्रति इकाई दर (₹) भरें।</span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" onclick="sendMonthlyToBill('shortage')" class="btn btn-rose btn-sm">कमी की मात्रा बिल में भरें</button>
+              <button type="button" onclick="sendMonthlyToBill('needed')" class="btn btn-indigo btn-sm">कुल आवश्यकता बिल में भरें</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 5C: COST / BILL CALCULATOR -->
+      <div id="calc-sec-bill" class="card hidden">
+        <div class="card-header neutral">
+          <div>
+            <div class="card-title">खाद्यान्न लागत एवं खरीद बिल कैलकुलेटर (₹)</div>
+            <div class="card-desc">मात्रा × प्रति किग्रा/पैकेट दर (₹) से कुल खरीद राशि और बजट से शेष अपने-आप निकालें।</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+            <button type="button" onclick="saveBillAndPrices()" class="btn btn-emerald btn-sm">दर व बिल सुरक्षित करें</button>
+            <button type="button" onclick="exportBillCSV()" class="btn btn-indigo btn-sm">⬇ बिल CSV</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="box-subtle no-print" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <strong style="font-size:12px; color:#334155;">एक क्लिक में मात्रा भरें:</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" onclick="fillBillQuantities('received')" class="btn btn-amber-soft btn-sm">प्राप्त स्टॉक भरें</button>
+              <button type="button" onclick="fillBillQuantities('spent')" class="btn btn-indigo-soft btn-sm">कुल खर्च भरें</button>
+              <button type="button" onclick="fillBillQuantities('shortage')" class="btn btn-rose-soft btn-sm">मासिक कमी भरें</button>
+              <button type="button" onclick="fillBillQuantities('clear')" class="btn btn-slate btn-sm">मात्रा 0 करें</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="calc-table bill-table">
+              <thead>
+                <tr>
+                  <th>क्र.</th>
+                  <th class="name-col">खाद्यान्न सामग्री</th>
+                  <th>मात्रा (kg / pkt)</th>
+                  <th>दर (₹ / इकाई)</th>
+                  <th class="bg-emerald-soft">राशि (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="billCalcTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="bill-summary-grid">
+            <div>
+              <label class="field-label">सामग्री उप-योग (₹)</label>
+              <input type="text" id="billSubtotalDisplay" readonly value="₹0.00" />
+            </div>
+            <div>
+              <label class="field-label">अतिरिक्त खर्च (ढुलाई/अन्य ₹)</label>
+              <input type="number" step="0.01" min="0" id="billExtraCost" value="0" oninput="recalcBillTotals(true)" />
+            </div>
+            <div class="bill-total-box">
+              <div class="lbl">कुल बिल राशि (Grand Total)</div>
+              <div class="val" id="billGrandTotalDisplay">₹0.00</div>
+            </div>
+            <div>
+              <label class="field-label">उपलब्ध बजट / बैंक राशि (₹)</label>
+              <input type="number" step="0.01" min="0" id="billBudgetAmount" value="0" oninput="recalcBillTotals(true)" />
+            </div>
+            <div class="bill-total-box" id="billDiffBox" style="background:#065f46;">
+              <div class="lbl" id="billDiffLabel">बचा हुआ बजट</div>
+              <div class="val" id="billDiffDisplay">₹0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <button type="button" id="fabCalcBtn" class="no-print" onclick="openQuickCalc()" title="क्विक कैलकुलेटर खोलें">
+    🧮 कैलकुलेटर
+  </button>
 
   <script>
     const STORAGE_KEY = 'icds_anganwadi_bhandar_panji_v2';
@@ -865,6 +1439,64 @@
       { id: 'maggi', name: 'मैगी / अन्य', unit: 'pkt', decimals: 0, defaultOpening: 0, defaultReceived: 0 }
     ];
 
+    const ATT_CATEGORIES = [
+      { key: 'women', label: 'महिलाएँ' },
+      { key: 'u3Red', label: '<3 अति कुपो.' },
+      { key: 'u3Other', label: '<3 अन्य' },
+      { key: 'c3to6', label: '3–6 वर्ष' },
+      { key: 'kishori', label: 'किशोरी' }
+    ];
+
+    function getEmptyRationRates() {
+      const rates = {};
+      ITEMS_CONFIG.forEach(item => {
+        rates[item.id] = { women: 0, u3Red: 0, u3Other: 0, c3to6: 0, kishori: 0 };
+      });
+      return rates;
+    }
+
+    function getEmptyNumberMap() {
+      const map = {};
+      ITEMS_CONFIG.forEach(item => {
+        map[item.id] = 0;
+      });
+      return map;
+    }
+
+    function ensureCalcState(state) {
+      if (!state.rationRates || typeof state.rationRates !== 'object') {
+        state.rationRates = getEmptyRationRates();
+      }
+      if (!state.unitPrices || typeof state.unitPrices !== 'object') {
+        state.unitPrices = getEmptyNumberMap();
+      }
+      if (!state.billQty || typeof state.billQty !== 'object') {
+        state.billQty = getEmptyNumberMap();
+      }
+      ITEMS_CONFIG.forEach(item => {
+        if (!state.stock[item.id]) {
+          state.stock[item.id] = { opening: 0, received: 0 };
+        }
+        const curRate = state.rationRates[item.id];
+        if (!curRate || typeof curRate !== 'object') {
+          state.rationRates[item.id] = { women: 0, u3Red: 0, u3Other: 0, c3to6: 0, kishori: 0 };
+        } else {
+          ATT_CATEGORIES.forEach(cat => {
+            curRate[cat.key] = Math.max(0, Number(curRate[cat.key]) || 0);
+          });
+        }
+        state.unitPrices[item.id] = Math.max(0, Number(state.unitPrices[item.id]) || 0);
+        state.billQty[item.id] = Math.max(0, Number(state.billQty[item.id]) || 0);
+      });
+      if (typeof state.autoCalcEnabled !== 'boolean') state.autoCalcEnabled = true;
+      state.billExtra = Math.max(0, Number(state.billExtra) || 0);
+      state.billBudget = Math.max(0, Number(state.billBudget) || 0);
+      if (typeof state.monthlyDays !== 'number' || state.monthlyDays < 1) {
+        state.monthlyDays = Number(state.center?.fedDays) > 0 ? Number(state.center.fedDays) : 25;
+      }
+      return state;
+    }
+
     function getDefaultState() {
       const stock = {};
       ITEMS_CONFIG.forEach(item => {
@@ -874,7 +1506,7 @@
         };
       });
 
-      return {
+      return ensureCalcState({
         center: {
           name: '',
           code: '',
@@ -896,12 +1528,20 @@
           c3to6Other: 0
         },
         stock: stock,
-        entries: []
-      };
+        entries: [],
+        rationRates: getEmptyRationRates(),
+        unitPrices: getEmptyNumberMap(),
+        billQty: getEmptyNumberMap(),
+        billExtra: 0,
+        billBudget: 0,
+        autoCalcEnabled: true,
+        monthlyDays: 25
+      });
     }
 
     let appState = loadState();
     let confirmCallback = null;
+    let currentCalcSection = 'rates';
 
     function loadState() {
       try {
@@ -909,7 +1549,7 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.center && parsed.stock && Array.isArray(parsed.entries)) {
-            return parsed;
+            return ensureCalcState(parsed);
           }
         }
       } catch (e) {
@@ -959,7 +1599,7 @@
     });
 
     function switchTab(tabName) {
-      ['daily', 'register', 'stock', 'center'].forEach(t => {
+      ['daily', 'register', 'stock', 'center', 'calc'].forEach(t => {
         const viewEl = document.getElementById(`view-${t}`);
         const btnEl = document.getElementById(`tab-${t}`);
         if (t === tabName) {
@@ -974,6 +1614,11 @@
       if (tabName === 'register') renderRegisterTable();
       if (tabName === 'stock') renderStockTable();
       if (tabName === 'daily') renderDailyItemsInputs();
+      if (tabName === 'calc') {
+        renderRationRatesTable();
+        renderMonthlyCalc();
+        renderBillCalcTable();
+      }
     }
 
     function fmtQty(val, decimals = 3) {
@@ -1029,9 +1674,14 @@
       document.getElementById('kpiPulseBalance').textContent = fmtQty(pulseSum, 3);
 
       populateCenterForm();
+      const autoToggle = document.getElementById('autoCalcToggle');
+      if (autoToggle) autoToggle.checked = Boolean(appState.autoCalcEnabled);
       renderDailyItemsInputs();
       renderStockTable();
       renderRegisterTable();
+      renderRationRatesTable();
+      renderMonthlyCalc();
+      renderBillCalcTable();
     }
 
     function autoSetHindiDay() {
@@ -1044,13 +1694,20 @@
       }
     }
 
+    function getCurrentDailyAtt() {
+      return {
+        women: Number(document.getElementById('attWomen').value) || 0,
+        u3Red: Number(document.getElementById('attChildUnder3Red').value) || 0,
+        u3Other: Number(document.getElementById('attChildUnder3Other').value) || 0,
+        c3to6: Number(document.getElementById('attChild3to6').value) || 0,
+        kishori: Number(document.getElementById('attKishori').value) || 0
+      };
+    }
+
     function calcDailyAttTotal() {
-      const w = Number(document.getElementById('attWomen').value) || 0;
-      const r = Number(document.getElementById('attChildUnder3Red').value) || 0;
-      const o = Number(document.getElementById('attChildUnder3Other').value) || 0;
-      const c = Number(document.getElementById('attChild3to6').value) || 0;
-      const k = Number(document.getElementById('attKishori').value) || 0;
-      document.getElementById('attTotalDisplay').textContent = w + r + o + c + k;
+      const a = getCurrentDailyAtt();
+      document.getElementById('attTotalDisplay').textContent = a.women + a.u3Red + a.u3Other + a.c3to6 + a.kishori;
+      maybeAutoCalcDailySpent();
     }
 
     function fillDefaultAttendance() {
@@ -1065,14 +1722,24 @@
 
     function renderDailyItemsInputs() {
       const grid = document.getElementById('dailyItemsGrid');
+      const prevValues = {};
+      ITEMS_CONFIG.forEach(item => {
+        const existing = document.getElementById(`spent_${item.id}`);
+        if (existing && existing.value !== '') {
+          prevValues[item.id] = existing.value;
+        }
+      });
+
       const summary = getStockSummary();
       grid.innerHTML = '';
 
       ITEMS_CONFIG.forEach(item => {
         const s = summary[item.id];
         const step = item.decimals === 0 ? '1' : '0.001';
+        const configured = hasItemRateConfigured(item.id);
         const card = document.createElement('div');
         card.className = 'item-card';
+        card.id = `itemCard_${item.id}`;
         card.innerHTML = `
           <div class="item-top">
             <span class="item-name">${item.name}</span>
@@ -1083,19 +1750,35 @@
           <div class="item-input-row">
             <span>आज का खर्च:</span>
             <input type="number" step="${step}" min="0" id="spent_${item.id}" placeholder="0"
-              oninput="previewRemaining('${item.id}', ${s.balance}, ${item.decimals})" />
+              oninput="onManualSpentInput('${item.id}', ${s.balance}, ${item.decimals})" />
           </div>
-          <div class="item-rem" id="remPreview_${item.id}">
-            खर्च के बाद शेष: <strong>${fmtQty(s.balance, item.decimals)}</strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="item-rate-hint">${configured ? '⚡ ऑटो दर सेट' : ''}</span>
+            <div class="item-rem" id="remPreview_${item.id}">
+              खर्च के बाद शेष: <strong>${fmtQty(s.balance, item.decimals)}</strong>
+            </div>
           </div>
         `;
         grid.appendChild(card);
+
+        if (Object.prototype.hasOwnProperty.call(prevValues, item.id)) {
+          document.getElementById(`spent_${item.id}`).value = prevValues[item.id];
+          previewRemaining(item.id, s.balance, item.decimals);
+        }
       });
     }
 
+    function onManualSpentInput(itemId, currentBal, decimals) {
+      const card = document.getElementById(`itemCard_${itemId}`);
+      if (card) card.classList.remove('auto-filled');
+      previewRemaining(itemId, currentBal, decimals);
+    }
+
     function previewRemaining(itemId, currentBal, decimals) {
-      const val = Number(document.getElementById(`spent_${itemId}`).value) || 0;
+      const inputEl = document.getElementById(`spent_${itemId}`);
+      const val = inputEl ? (Number(inputEl.value) || 0) : 0;
       const previewEl = document.getElementById(`remPreview_${itemId}`);
+      if (!previewEl) return;
       const nextBal = currentBal - val;
       if (nextBal < 0) {
         previewEl.innerHTML = `<span class="text-rose" style="font-weight:700;">चेतावनी: स्टॉक से ${fmtQty(Math.abs(nextBal), decimals)} अधिक!</span>`;
@@ -1176,14 +1859,25 @@
         tr.innerHTML = `
           <td>${idx + 1}</td>
           <td><strong>${item.name}</strong> <span style="color:#64748b; font-size:11px;">(${item.unit})</span></td>
-          <td><input type="number" step="${step}" min="0" id="stock_open_${item.id}" value="${s.opening}" /></td>
-          <td><input type="number" step="${step}" min="0" id="stock_recv_${item.id}" value="${s.received}" /></td>
-          <td class="bg-amber-soft"><strong>${fmtQty(s.total, item.decimals)}</strong></td>
+          <td><input type="number" step="${step}" min="0" id="stock_open_${item.id}" value="${s.opening}" oninput="previewStockRow('${item.id}', ${s.spent}, ${item.decimals})" /></td>
+          <td><input type="number" step="${step}" min="0" id="stock_recv_${item.id}" value="${s.received}" oninput="previewStockRow('${item.id}', ${s.spent}, ${item.decimals})" /></td>
+          <td class="bg-amber-soft"><strong id="stock_tot_${item.id}">${fmtQty(s.total, item.decimals)}</strong></td>
           <td class="text-rose"><strong>${fmtQty(s.spent, item.decimals)}</strong></td>
-          <td class="bg-emerald-soft"><strong>${fmtQty(s.balance, item.decimals)}</strong></td>
+          <td class="bg-emerald-soft"><strong id="stock_bal_${item.id}">${fmtQty(s.balance, item.decimals)}</strong></td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    function previewStockRow(itemId, totalSpent, decimals) {
+      const op = Math.max(0, Number(document.getElementById(`stock_open_${itemId}`)?.value) || 0);
+      const rc = Math.max(0, Number(document.getElementById(`stock_recv_${itemId}`)?.value) || 0);
+      const tot = op + rc;
+      const bal = Math.max(0, tot - totalSpent);
+      const totEl = document.getElementById(`stock_tot_${itemId}`);
+      const balEl = document.getElementById(`stock_bal_${itemId}`);
+      if (totEl) totEl.textContent = fmtQty(tot, decimals);
+      if (balEl) balEl.textContent = fmtQty(bal, decimals);
     }
 
     function saveStockSettings() {
@@ -1527,11 +2221,707 @@
       triggerWebViewDownload(rows.join('\n'), 'text/csv', fileName);
     }
 
+    // ===== AUTO CALCULATORS (Ration, Monthly, Cost/Bill, Quick Math) =====
+    function roundNum(val, decimals = 3) {
+      const n = Number(val) || 0;
+      const rounded = Number(n.toFixed(decimals));
+      return Object.is(rounded, -0) ? 0 : rounded;
+    }
+
+    function fmtRupee(val) {
+      const n = Number(val) || 0;
+      return '₹' + n.toFixed(2);
+    }
+
+    function getRegisteredAtt() {
+      const b = appState.beneficiaries || {};
+      return {
+        women: (Number(b.pregnant) || 0) + (Number(b.lactating) || 0),
+        u3Red: Number(b.u3Red) || 0,
+        u3Other: Number(b.u3Other) || 0,
+        c3to6: Number(b.c3to6Other) || 0,
+        kishori: Number(b.kishori) || 0
+      };
+    }
+
+    function hasItemRateConfigured(itemId) {
+      const r = appState.rationRates?.[itemId];
+      if (!r) return false;
+      return ATT_CATEGORIES.some(cat => (Number(r[cat.key]) || 0) > 0);
+    }
+
+    function hasAnyRateConfigured() {
+      return ITEMS_CONFIG.some(item => hasItemRateConfigured(item.id));
+    }
+
+    function computeAutoSpentForAttendance(item, att, ratesMap) {
+      const r = (ratesMap || appState.rationRates)[item.id] || {};
+      let rawSum = 0;
+      ATT_CATEGORIES.forEach(cat => {
+        rawSum += (Number(att[cat.key]) || 0) * (Number(r[cat.key]) || 0);
+      });
+      if (item.unit === 'kg') {
+        return roundNum(rawSum / 1000, item.decimals);
+      }
+      return roundNum(rawSum, item.decimals);
+    }
+
+    function switchCalcSection(sec) {
+      currentCalcSection = sec;
+      ['rates', 'monthly', 'bill'].forEach(key => {
+        const card = document.getElementById(`calc-sec-${key}`);
+        const btn = document.getElementById(`subtab-${key}`);
+        if (card) card.classList.toggle('hidden', key !== sec);
+        if (btn) btn.classList.toggle('active', key === sec);
+      });
+      if (sec === 'rates') renderRationRatesTable();
+      if (sec === 'monthly') renderMonthlyCalc();
+      if (sec === 'bill') renderBillCalcTable();
+    }
+
+    function openCalcSection(sec, billPreset) {
+      switchTab('calc');
+      if (billPreset) {
+        fillBillQuantities(billPreset, true);
+      }
+      switchCalcSection(sec);
+    }
+
+    function toggleAutoCalc(checked) {
+      appState.autoCalcEnabled = Boolean(checked);
+      persistState();
+      if (appState.autoCalcEnabled && hasAnyRateConfigured()) {
+        applyAutoCalcToDaily(false);
+        showToast('ऑटो कैलकुलेटर चालू कर दिया गया।');
+      } else if (appState.autoCalcEnabled) {
+        showToast('ऑटो कैलकुलेटर चालू है — कृपया टैब 5 में ग्राम दर सेट करें।');
+      } else {
+        showToast('ऑटो कैलकुलेटर बंद कर दिया गया।');
+      }
+    }
+
+    function maybeAutoCalcDailySpent() {
+      if (!appState.autoCalcEnabled || !hasAnyRateConfigured()) return;
+      applyAutoCalcToDaily(false);
+    }
+
+    function applyAutoCalcToDaily(showFeedback = false) {
+      if (!hasAnyRateConfigured()) {
+        if (showFeedback) {
+          showToast('पहले "5. ऑटो कैलकुलेटर" में प्रति लाभार्थी ग्राम दर भरें', true);
+        }
+        return;
+      }
+
+      const att = getCurrentDailyAtt();
+      const summary = getStockSummary();
+      let updatedCount = 0;
+
+      ITEMS_CONFIG.forEach(item => {
+        if (!hasItemRateConfigured(item.id)) return;
+        const calcVal = computeAutoSpentForAttendance(item, att);
+        const inputEl = document.getElementById(`spent_${item.id}`);
+        const cardEl = document.getElementById(`itemCard_${item.id}`);
+        if (inputEl) {
+          inputEl.value = calcVal > 0 ? fmtQty(calcVal, item.decimals) : '';
+          previewRemaining(item.id, summary[item.id].balance, item.decimals);
+          if (cardEl) cardEl.classList.toggle('auto-filled', calcVal > 0);
+          updatedCount++;
+        }
+      });
+
+      if (showFeedback) {
+        showToast(`${updatedCount} सामग्रियों का दैनिक खर्च ऑटो-कैलकुलेट हो गया!`);
+      }
+    }
+
+    function applyAndGoToDaily() {
+      saveRationRates(true);
+      switchTab('daily');
+      applyAutoCalcToDaily(true);
+    }
+
+    function renderRationRatesTable() {
+      const tbody = document.getElementById('rationRatesTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const regAtt = getRegisteredAtt();
+
+      ITEMS_CONFIG.forEach((item, idx) => {
+        const r = appState.rationRates[item.id] || {};
+        const rateUnit = item.unit === 'kg' ? 'g' : 'pkt';
+        const step = item.unit === 'kg' ? '0.1' : '0.1';
+        const dailyEst = computeAutoSpentForAttendance(item, regAtt);
+        const tr = document.createElement('tr');
+        let cells = `
+          <td>${idx + 1}</td>
+          <td class="name-col"><strong>${item.name}</strong> <span style="color:#64748b; font-size:10px;">(${rateUnit}/लाभ.)</span></td>
+        `;
+        ATT_CATEGORIES.forEach(cat => {
+          cells += `<td><input type="number" step="${step}" min="0" id="rate_${item.id}_${cat.key}" value="${r[cat.key] || 0}" oninput="previewRationRateRow('${item.id}')" /></td>`;
+        });
+        cells += `<td class="bg-slate-dark"><strong id="rateEst_${item.id}">${fmtQty(dailyEst, item.decimals)} ${item.unit}</strong></td>`;
+        tr.innerHTML = cells;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function previewRationRateRow(itemId) {
+      const item = ITEMS_CONFIG.find(x => x.id === itemId);
+      if (!item) return;
+      if (!appState.rationRates[itemId]) {
+        appState.rationRates[itemId] = { women: 0, u3Red: 0, u3Other: 0, c3to6: 0, kishori: 0 };
+      }
+      ATT_CATEGORIES.forEach(cat => {
+        const el = document.getElementById(`rate_${itemId}_${cat.key}`);
+        if (el) appState.rationRates[itemId][cat.key] = Math.max(0, Number(el.value) || 0);
+      });
+      persistState();
+      const est = computeAutoSpentForAttendance(item, getRegisteredAtt());
+      const estEl = document.getElementById(`rateEst_${itemId}`);
+      if (estEl) estEl.textContent = `${fmtQty(est, item.decimals)} ${item.unit}`;
+    }
+
+    function saveRationRates(silent = false) {
+      ITEMS_CONFIG.forEach(item => {
+        if (!appState.rationRates[item.id]) {
+          appState.rationRates[item.id] = { women: 0, u3Red: 0, u3Other: 0, c3to6: 0, kishori: 0 };
+        }
+        ATT_CATEGORIES.forEach(cat => {
+          const el = document.getElementById(`rate_${item.id}_${cat.key}`);
+          if (el) appState.rationRates[item.id][cat.key] = Math.max(0, Number(el.value) || 0);
+        });
+      });
+      persistState();
+      renderDailyItemsInputs();
+      renderRationRatesTable();
+      renderMonthlyCalc();
+      if (!silent) showToast('प्रति लाभार्थी राशन दरें सुरक्षित कर ली गईं!');
+    }
+
+    function confirmResetRationRates() {
+      openConfirm('सभी ग्राम दरें 0 करें?', 'क्या आप सभी 17 सामग्रियों की प्रति लाभार्थी राशन दरें शून्य करना चाहते हैं?', () => {
+        appState.rationRates = getEmptyRationRates();
+        persistState();
+        renderRationRatesTable();
+        renderDailyItemsInputs();
+        renderMonthlyCalc();
+        showToast('सभी ग्राम दरें 0 कर दी गईं।');
+      });
+    }
+
+    // ---- 5B: Monthly Requirement Calculator ----
+    function loadRegisteredIntoMonthly() {
+      const reg = getRegisteredAtt();
+      const daysEl = document.getElementById('mDays');
+      if (daysEl) {
+        const defDays = Number(appState.center?.fedDays) > 0 ? Number(appState.center.fedDays) : (appState.monthlyDays || 25);
+        daysEl.value = defDays;
+      }
+      const map = { mWomen: reg.women, mU3Red: reg.u3Red, mU3Other: reg.u3Other, mC3to6: reg.c3to6, mKishori: reg.kishori };
+      Object.keys(map).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = map[id];
+      });
+      renderMonthlyCalc();
+    }
+
+    function getMonthlyScenarioAtt() {
+      return {
+        women: Math.max(0, Number(document.getElementById('mWomen')?.value) || 0),
+        u3Red: Math.max(0, Number(document.getElementById('mU3Red')?.value) || 0),
+        u3Other: Math.max(0, Number(document.getElementById('mU3Other')?.value) || 0),
+        c3to6: Math.max(0, Number(document.getElementById('mC3to6')?.value) || 0),
+        kishori: Math.max(0, Number(document.getElementById('mKishori')?.value) || 0)
+      };
+    }
+
+    function computeMonthlyRows() {
+      const daysEl = document.getElementById('mDays');
+      const days = Math.max(1, Number(daysEl?.value) || 1);
+      appState.monthlyDays = days;
+      const att = getMonthlyScenarioAtt();
+      const benSum = att.women + att.u3Red + att.u3Other + att.c3to6 + att.kishori;
+      const summary = getStockSummary();
+
+      let shortCount = 0;
+      let totalCost = 0;
+      let shortCost = 0;
+
+      const rows = ITEMS_CONFIG.map(item => {
+        const daily = computeAutoSpentForAttendance(item, att);
+        const monthly = roundNum(daily * days, item.decimals);
+        const balance = summary[item.id].balance;
+        const diff = roundNum(balance - monthly, item.decimals);
+        const shortage = Math.max(0, roundNum(monthly - balance, item.decimals));
+        const unitPrice = Number(appState.unitPrices[item.id]) || 0;
+        const itemTotalCost = monthly * unitPrice;
+        const itemShortCost = shortage * unitPrice;
+
+        if (shortage > 0) shortCount++;
+        totalCost += itemTotalCost;
+        shortCost += itemShortCost;
+
+        return { item, daily, monthly, balance, diff, shortage, unitPrice, itemTotalCost, itemShortCost };
+      });
+
+      return { days, benDays: benSum * days, shortCount, totalCost, shortCost, rows };
+    }
+
+    function renderMonthlyCalc() {
+      const tbody = document.getElementById('monthlyCalcTableBody');
+      if (!tbody) return;
+      const data = computeMonthlyRows();
+
+      const benDaysEl = document.getElementById('mKpiBenDays');
+      const shortCountEl = document.getElementById('mKpiShortCount');
+      const totalCostEl = document.getElementById('mKpiTotalCost');
+      const shortCostEl = document.getElementById('mKpiShortCost');
+
+      if (benDaysEl) benDaysEl.textContent = data.benDays;
+      if (shortCountEl) shortCountEl.textContent = data.shortCount;
+      if (totalCostEl) totalCostEl.textContent = fmtRupee(data.totalCost);
+      if (shortCostEl) shortCostEl.textContent = fmtRupee(data.shortCost);
+
+      tbody.innerHTML = '';
+      data.rows.forEach((r, idx) => {
+        const statusHtml = r.shortage > 0
+          ? `<span class="text-rose" style="font-weight:700;">कमी: ${fmtQty(r.shortage, r.item.decimals)} ${r.item.unit}</span>`
+          : (r.monthly > 0
+            ? `<span class="text-emerald" style="font-weight:700;">पर्याप्त (+${fmtQty(r.diff, r.item.decimals)})</span>`
+            : `<span style="color:#64748b;">-</span>`);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td class="name-col"><strong>${r.item.name}</strong> <span style="color:#64748b; font-size:10px;">(${r.item.unit})</span></td>
+          <td>${fmtQty(r.daily, r.item.decimals)}</td>
+          <td class="bg-amber-soft"><strong>${fmtQty(r.monthly, r.item.decimals)}</strong></td>
+          <td>${fmtQty(r.balance, r.item.decimals)}</td>
+          <td>${statusHtml}</td>
+          <td>${fmtRupee(r.itemTotalCost)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function sendMonthlyToBill(mode) {
+      const data = computeMonthlyRows();
+      data.rows.forEach(r => {
+        appState.billQty[r.item.id] = mode === 'shortage' ? r.shortage : r.monthly;
+      });
+      persistState();
+      switchCalcSection('bill');
+      showToast(mode === 'shortage' ? 'मासिक कमी की मात्रा बिल कैलकुलेटर में भर दी गई!' : 'कुल मासिक आवश्यकता बिल कैलकुलेटर में भर दी गई!');
+    }
+
+    function exportMonthlyCSV() {
+      const data = computeMonthlyRows();
+      const rows = [
+        ['क्र.', 'खाद्यान्न सामग्री', 'इकाई', '1 दिन की खपत', `माह की आवश्यकता (${data.days} दिन)`, 'वर्तमान शेष स्टॉक', 'कमी', 'अनुमानित लागत (₹)'].join(',')
+      ];
+      data.rows.forEach((r, idx) => {
+        rows.push([
+          idx + 1,
+          `"${r.item.name}"`,
+          r.item.unit,
+          fmtQty(r.daily, r.item.decimals),
+          fmtQty(r.monthly, r.item.decimals),
+          fmtQty(r.balance, r.item.decimals),
+          fmtQty(r.shortage, r.item.decimals),
+          r.itemTotalCost.toFixed(2)
+        ].join(','));
+      });
+      rows.push(['', '"कुल योग"', '', '', '', '', '', data.totalCost.toFixed(2)].join(','));
+      triggerWebViewDownload(rows.join('\n'), 'text/csv', `Anganwadi_Monthly_Plan_${data.days}days.csv`);
+    }
+
+    // ---- 5C: Cost / Purchase Bill Calculator ----
+    function renderBillCalcTable() {
+      const tbody = document.getElementById('billCalcTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      ITEMS_CONFIG.forEach((item, idx) => {
+        const step = item.decimals === 0 ? '1' : '0.001';
+        const qty = Number(appState.billQty[item.id]) || 0;
+        const price = Number(appState.unitPrices[item.id]) || 0;
+        const amt = qty * price;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td class="name-col"><strong>${item.name}</strong> <span style="color:#64748b; font-size:10px;">(${item.unit})</span></td>
+          <td><input type="number" step="${step}" min="0" id="bill_qty_${item.id}" value="${qty}" oninput="onBillRowInput('${item.id}')" /></td>
+          <td><input type="number" step="0.01" min="0" id="bill_price_${item.id}" value="${price}" oninput="onBillRowInput('${item.id}')" /></td>
+          <td class="bg-emerald-soft"><strong id="bill_amt_${item.id}">${fmtRupee(amt)}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const extraEl = document.getElementById('billExtraCost');
+      const budgetEl = document.getElementById('billBudgetAmount');
+      if (extraEl) extraEl.value = appState.billExtra || 0;
+      if (budgetEl) budgetEl.value = appState.billBudget || 0;
+      recalcBillTotals(false);
+    }
+
+    function onBillRowInput(itemId) {
+      const qtyEl = document.getElementById(`bill_qty_${itemId}`);
+      const priceEl = document.getElementById(`bill_price_${itemId}`);
+      const amtEl = document.getElementById(`bill_amt_${itemId}`);
+      const qty = Math.max(0, Number(qtyEl?.value) || 0);
+      const price = Math.max(0, Number(priceEl?.value) || 0);
+      appState.billQty[itemId] = qty;
+      appState.unitPrices[itemId] = price;
+      if (amtEl) amtEl.textContent = fmtRupee(qty * price);
+      recalcBillTotals(true);
+    }
+
+    function recalcBillTotals(shouldPersist = false) {
+      let subtotal = 0;
+      ITEMS_CONFIG.forEach(item => {
+        subtotal += (Number(appState.billQty[item.id]) || 0) * (Number(appState.unitPrices[item.id]) || 0);
+      });
+      const extra = Math.max(0, Number(document.getElementById('billExtraCost')?.value) || 0);
+      const budget = Math.max(0, Number(document.getElementById('billBudgetAmount')?.value) || 0);
+      appState.billExtra = extra;
+      appState.billBudget = budget;
+
+      const grandTotal = subtotal + extra;
+      const diff = budget - grandTotal;
+
+      const subEl = document.getElementById('billSubtotalDisplay');
+      const grandEl = document.getElementById('billGrandTotalDisplay');
+      const diffEl = document.getElementById('billDiffDisplay');
+      const diffLbl = document.getElementById('billDiffLabel');
+      const diffBox = document.getElementById('billDiffBox');
+
+      if (subEl) subEl.value = fmtRupee(subtotal);
+      if (grandEl) grandEl.textContent = fmtRupee(grandTotal);
+      if (diffEl && diffLbl && diffBox) {
+        if (budget === 0) {
+          diffBox.style.background = '#334155';
+          diffLbl.textContent = 'बजट शेष (बजट भरें)';
+          diffEl.textContent = '₹0.00';
+        } else if (diff >= 0) {
+          diffBox.style.background = '#065f46';
+          diffLbl.textContent = 'बचा हुआ बजट';
+          diffEl.textContent = fmtRupee(diff);
+        } else {
+          diffBox.style.background = '#9f1239';
+          diffLbl.textContent = 'अतिरिक्त आवश्यक राशि';
+          diffEl.textContent = fmtRupee(Math.abs(diff));
+        }
+      }
+
+      if (shouldPersist) persistState();
+    }
+
+    function fillBillQuantities(mode, silent = false) {
+      const summary = getStockSummary();
+      if (mode === 'shortage') {
+        const data = computeMonthlyRows();
+        data.rows.forEach(r => { appState.billQty[r.item.id] = r.shortage; });
+      } else {
+        ITEMS_CONFIG.forEach(item => {
+          if (mode === 'received') appState.billQty[item.id] = summary[item.id].received;
+          else if (mode === 'spent') appState.billQty[item.id] = roundNum(summary[item.id].spent, item.decimals);
+          else appState.billQty[item.id] = 0;
+        });
+      }
+      persistState();
+      renderBillCalcTable();
+      if (!silent) {
+        const labels = {
+          received: 'प्राप्त स्टॉक मात्रा भर दी गई!',
+          spent: 'कुल खर्च मात्रा भर दी गई!',
+          shortage: 'मासिक कमी की मात्रा भर दी गई!',
+          clear: 'सभी बिल मात्राएँ 0 कर दी गईं।'
+        };
+        showToast(labels[mode] || 'मात्रा अपडेट हुई');
+      }
+    }
+
+    function saveBillAndPrices() {
+      ITEMS_CONFIG.forEach(item => {
+        const qtyEl = document.getElementById(`bill_qty_${item.id}`);
+        const priceEl = document.getElementById(`bill_price_${item.id}`);
+        if (qtyEl) appState.billQty[item.id] = Math.max(0, Number(qtyEl.value) || 0);
+        if (priceEl) appState.unitPrices[item.id] = Math.max(0, Number(priceEl.value) || 0);
+      });
+      recalcBillTotals(true);
+      renderMonthlyCalc();
+      showToast('खरीद दरें (₹) और बिल सुरक्षित कर लिए गए!');
+    }
+
+    function exportBillCSV() {
+      let subtotal = 0;
+      const rows = [['क्र.', 'खाद्यान्न सामग्री', 'इकाई', 'मात्रा', 'दर (₹/इकाई)', 'राशि (₹)'].join(',')];
+      ITEMS_CONFIG.forEach((item, idx) => {
+        const qty = Number(appState.billQty[item.id]) || 0;
+        const price = Number(appState.unitPrices[item.id]) || 0;
+        const amt = qty * price;
+        subtotal += amt;
+        rows.push([idx + 1, `"${item.name}"`, item.unit, fmtQty(qty, item.decimals), price.toFixed(2), amt.toFixed(2)].join(','));
+      });
+      const extra = Number(appState.billExtra) || 0;
+      const grand = subtotal + extra;
+      const budget = Number(appState.billBudget) || 0;
+      rows.push(['', '"उप-योग (Subtotal)"', '', '', '', subtotal.toFixed(2)].join(','));
+      rows.push(['', '"अतिरिक्त खर्च (ढुलाई/अन्य)"', '', '', '', extra.toFixed(2)].join(','));
+      rows.push(['', '"कुल बिल राशि (Grand Total)"', '', '', '', grand.toFixed(2)].join(','));
+      if (budget > 0) {
+        rows.push(['', '"उपलब्ध बजट"', '', '', '', budget.toFixed(2)].join(','));
+        rows.push(['', '"शेष / अंतर"', '', '', '', (budget - grand).toFixed(2)].join(','));
+      }
+      triggerWebViewDownload(rows.join('\n'), 'text/csv', `Anganwadi_Purchase_Bill_${appState.center.code || 'bill'}.csv`);
+    }
+
+    // ---- In-App Quick Math Calculator (Safe Parser, No eval) ----
+    let qcalcExprStr = '';
+    let qcalcEvaluated = false;
+
+    function safeEvalExpression(expr) {
+      const cleaned = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
+      if (!cleaned) return 0;
+
+      const tokens = [];
+      let i = 0;
+      while (i < cleaned.length) {
+        const ch = cleaned[i];
+        if ((ch >= '0' && ch <= '9') || ch === '.') {
+          let numStr = '';
+          let dotCount = 0;
+          while (i < cleaned.length && ((cleaned[i] >= '0' && cleaned[i] <= '9') || cleaned[i] === '.')) {
+            if (cleaned[i] === '.') dotCount++;
+            if (dotCount > 1) return null;
+            numStr += cleaned[i++];
+          }
+          if (numStr === '.') return null;
+          tokens.push({ type: 'num', val: parseFloat(numStr) });
+        } else if ('+-*/%'.includes(ch)) {
+          tokens.push({ type: 'op', val: ch });
+          i++;
+        } else {
+          return null;
+        }
+      }
+
+      let pos = 0;
+      let divByZero = false;
+
+      function parseAddSub() {
+        let left = parseMulDiv();
+        if (left === null) return null;
+        while (pos < tokens.length && tokens[pos].type === 'op' && (tokens[pos].val === '+' || tokens[pos].val === '-')) {
+          const op = tokens[pos++].val;
+          const right = parseMulDiv();
+          if (right === null) return null;
+          left = op === '+' ? left + right : left - right;
+        }
+        return left;
+      }
+
+      function parseMulDiv() {
+        let left = parseUnary();
+        if (left === null) return null;
+        while (pos < tokens.length && tokens[pos].type === 'op' && (tokens[pos].val === '*' || tokens[pos].val === '/')) {
+          const op = tokens[pos++].val;
+          const right = parseUnary();
+          if (right === null) return null;
+          if (op === '/') {
+            if (right === 0) { divByZero = true; return null; }
+            left = left / right;
+          } else {
+            left = left * right;
+          }
+        }
+        return left;
+      }
+
+      function parseUnary() {
+        if (pos < tokens.length && tokens[pos].type === 'op' && (tokens[pos].val === '+' || tokens[pos].val === '-')) {
+          const op = tokens[pos++].val;
+          const val = parseUnary();
+          if (val === null) return null;
+          return op === '-' ? -val : val;
+        }
+        return parsePostfix();
+      }
+
+      function parsePostfix() {
+        if (pos >= tokens.length || tokens[pos].type !== 'num') return null;
+        let val = tokens[pos++].val;
+        while (pos < tokens.length && tokens[pos].type === 'op' && tokens[pos].val === '%') {
+          val = val / 100;
+          pos++;
+        }
+        return val;
+      }
+
+      const result = parseAddSub();
+      if (divByZero) return 'DIV0';
+      if (result === null || pos !== tokens.length || !isFinite(result)) return null;
+      return result;
+    }
+
+    function qcalcFormat(num) {
+      if (num === 'DIV0') return 'त्रुटि (÷0)';
+      if (num === null || !isFinite(num)) return 'त्रुटि';
+      const rounded = Number(num.toFixed(6));
+      return (Object.is(rounded, -0) ? 0 : rounded).toString();
+    }
+
+    function renderQuickCalc() {
+      const exprEl = document.getElementById('qcalcExpr');
+      const resEl = document.getElementById('qcalcRes');
+      if (!exprEl || !resEl) return;
+
+      const pretty = qcalcExprStr.replace(/\*/g, ' × ').replace(/\//g, ' ÷ ').replace(/\+/g, ' + ').replace(/-/g, ' − ');
+      exprEl.textContent = pretty;
+
+      if (!qcalcExprStr) {
+        resEl.textContent = '0';
+        return;
+      }
+      const trimmed = qcalcExprStr.replace(/[+\-*/]+$/, '');
+      if (!trimmed) {
+        resEl.textContent = '0';
+        return;
+      }
+      const val = safeEvalExpression(trimmed);
+      resEl.textContent = val === null ? '...' : qcalcFormat(val);
+    }
+
+    function openQuickCalc() {
+      document.getElementById('quickCalcModal').classList.remove('hidden');
+      renderQuickCalc();
+    }
+
+    function closeQuickCalc() {
+      document.getElementById('quickCalcModal').classList.add('hidden');
+    }
+
+    function handleQuickCalcBackdrop(e) {
+      if (e.target && e.target.id === 'quickCalcModal') closeQuickCalc();
+    }
+
+    function qcalcInput(ch) {
+      const isOp = '+-*/'.includes(ch);
+      if (qcalcEvaluated && !isOp && ch !== '%') {
+        qcalcExprStr = '';
+      }
+      qcalcEvaluated = false;
+
+      if (isOp) {
+        if (!qcalcExprStr) {
+          if (ch === '-') qcalcExprStr = '-';
+        } else if ('+-*/'.includes(qcalcExprStr.slice(-1))) {
+          qcalcExprStr = qcalcExprStr.slice(0, -1) + ch;
+        } else {
+          qcalcExprStr += ch;
+        }
+      } else if (ch === '%') {
+        if (qcalcExprStr && !'+-*/'.includes(qcalcExprStr.slice(-1))) {
+          qcalcExprStr += '%';
+        }
+      } else if (ch === '.') {
+        const lastNum = qcalcExprStr.split(/[+\-*/]/).pop();
+        if (!lastNum.includes('.')) {
+          qcalcExprStr += lastNum === '' ? '0.' : '.';
+        }
+      } else {
+        qcalcExprStr += ch;
+      }
+      renderQuickCalc();
+    }
+
+    function qcalcAction(act) {
+      if (act === 'C') {
+        qcalcExprStr = '';
+        qcalcEvaluated = false;
+      } else if (act === 'back') {
+        qcalcExprStr = qcalcExprStr.slice(0, -1);
+        qcalcEvaluated = false;
+      } else if (act === '=') {
+        const val = safeEvalExpression(qcalcExprStr.replace(/[+\-*/]+$/, ''));
+        if (val === 'DIV0' || val === null) {
+          document.getElementById('qcalcRes').textContent = val === 'DIV0' ? 'त्रुटि (÷0)' : 'त्रुटि';
+          return;
+        }
+        qcalcExprStr = qcalcFormat(val);
+        qcalcEvaluated = true;
+      }
+      renderQuickCalc();
+    }
+
+    function quickCalcConvert(dir) {
+      const trimmed = qcalcExprStr.replace(/[+\-*/]+$/, '');
+      const val = safeEvalExpression(trimmed || '0');
+      if (typeof val !== 'number' || !isFinite(val)) {
+        showToast('कृपया पहले सही संख्या दर्ज करें', true);
+        return;
+      }
+      const next = dir === 'g2kg' ? val / 1000 : val * 1000;
+      qcalcExprStr = qcalcFormat(next);
+      qcalcEvaluated = true;
+      renderQuickCalc();
+      showToast(dir === 'g2kg' ? `${val} g = ${qcalcExprStr} kg` : `${val} kg = ${qcalcExprStr} g`);
+    }
+
+    function copyQuickCalcResult() {
+      const txt = document.getElementById('qcalcRes')?.textContent || '0';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          showToast('कॉपी हो गया: ' + txt);
+        }).catch(() => fallbackCopyText(txt));
+      } else {
+        fallbackCopyText(txt);
+      }
+    }
+
+    function fallbackCopyText(txt) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('कॉपी हो गया: ' + txt);
+      } catch (err) {
+        showToast('नतीजा: ' + txt);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('quickCalcModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') { closeQuickCalc(); return; }
+      if (/^[0-9]$/.test(e.key) || ['+', '-', '*', '/', '.', '%'].includes(e.key)) {
+        e.preventDefault();
+        qcalcInput(e.key);
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        qcalcAction('=');
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        qcalcAction('back');
+      } else if (e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        qcalcAction('C');
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       const todayIso = new Date().toISOString().split('T')[0];
       document.getElementById('entryDate').value = todayIso;
       autoSetHindiDay();
+      loadRegisteredIntoMonthly();
       refreshAllUI();
+      renderQuickCalc();
     });
   </script>
   <script>

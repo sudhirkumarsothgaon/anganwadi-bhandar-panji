@@ -1,4 +1,4 @@
-const CACHE = 'bhandar-panji-v5';
+const CACHE = 'bhandar-panji-v6';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
