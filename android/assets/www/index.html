@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी (ICDS - 100% Offline APK)</title>
+  <title>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी (ICDS - 100% Offline v1.4.0)</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#c2410c" />
   <link rel="icon" href="icon-192.png" />
@@ -588,9 +588,6 @@
       font-size: 13px;
       text-align: right;
     }
-    .calc-table.bill-table input[type="number"] {
-      width: 104px;
-    }
 
     .calc-info-banner {
       background: #eff6ff;
@@ -604,11 +601,11 @@
 
     .calc-kpi-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-    @media (min-width: 768px) {
-      .calc-kpi-row { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 520px) {
+      .calc-kpi-row { grid-template-columns: 1fr; }
     }
     .calc-kpi {
       background: var(--bg-subtle);
@@ -622,30 +619,6 @@
     .calc-kpi.amber { background: #fffbeb; border-color: #fde68a; }
     .calc-kpi .k-lbl { font-size: 11px; color: #475569; font-weight: 600; }
     .calc-kpi .k-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
-
-    .bill-summary-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    @media (min-width: 640px) {
-      .bill-summary-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 960px) {
-      .bill-summary-grid { grid-template-columns: repeat(5, 1fr); align-items: end; }
-    }
-    .bill-total-box {
-      background: #0f172a;
-      color: #fff;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .bill-total-box .lbl { font-size: 11px; color: #cbd5e1; }
-    .bill-total-box .val { font-size: 20px; font-weight: 800; }
 
     .grid-att-calc {
       display: grid;
@@ -865,7 +838,7 @@
         <div class="brand">
           <div class="brand-badge">ICDS</div>
           <div>
-            <div class="brand-sub">समेकित बाल विकास सेवा परियोजना (100% Offline APK)</div>
+            <div class="brand-sub">समेकित बाल विकास सेवा परियोजना (100% Offline • v1.4.0)</div>
             <h1>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी</h1>
             <div class="brand-meta" id="headerSubtitle">केन्द्र: नया केन्द्र (विवरण दर्ज करें) • माह: -</div>
           </div>
@@ -887,7 +860,7 @@
           <button onclick="switchTab('register')" id="tab-register" class="tab-btn">2. पूरा रजिस्टर देखें (तालिका)</button>
           <button onclick="switchTab('stock')" id="tab-stock" class="tab-btn">3. खाद्यान्न स्टॉक (पूर्व अवशेष व प्राप्त)</button>
           <button onclick="switchTab('center')" id="tab-center" class="tab-btn">4. केन्द्र एवं लाभार्थी विवरण</button>
-          <button onclick="switchTab('calc')" id="tab-calc" class="tab-btn">5. ऑटो कैलकुलेटर (राशन/बिल/माह)</button>
+          <button onclick="switchTab('calc')" id="tab-calc" class="tab-btn">5. ऑटो कैलकुलेटर (राशन/माह)</button>
         </div>
       </div>
     </nav>
@@ -1043,10 +1016,7 @@
             <div class="card-title">मासिक खाद्यान्न स्टॉक प्रविष्टि (पूर्व अवशेष एवं प्राप्त सामग्री)</div>
             <div class="card-desc">यहाँ भरी गई मात्रा से <strong>कुल योग (पूर्व अवशेष + प्राप्त)</strong> बनता है, जिसमें से दैनिक खर्च घटता है।</div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button onclick="openCalcSection('bill', 'received')" class="btn btn-indigo-soft">₹ खरीद बिल निकालें</button>
-            <button onclick="saveStockSettings()" class="btn btn-emerald">स्टॉक सुरक्षित करें</button>
-          </div>
+          <button onclick="saveStockSettings()" class="btn btn-emerald">स्टॉक सुरक्षित करें</button>
         </div>
 
         <div class="table-wrap">
@@ -1206,9 +1176,6 @@
         <button type="button" id="subtab-monthly" class="sub-tab-btn" onclick="switchCalcSection('monthly')">
           2. मासिक आवश्यकता एवं कमी
         </button>
-        <button type="button" id="subtab-bill" class="sub-tab-btn" onclick="switchCalcSection('bill')">
-          3. लागत / खरीद बिल (₹)
-        </button>
       </div>
 
       <!-- SUB-VIEW 5A: PER-BENEFICIARY RATION RATES -->
@@ -1302,20 +1269,16 @@
 
           <div class="calc-kpi-row">
             <div class="calc-kpi indigo">
+              <div class="k-lbl">गणना दिवस (Days)</div>
+              <div class="k-val text-indigo" id="mKpiDays">25</div>
+            </div>
+            <div class="calc-kpi amber">
               <div class="k-lbl">कुल लाभार्थी × दिन</div>
-              <div class="k-val text-indigo" id="mKpiBenDays">0</div>
+              <div class="k-val text-orange" id="mKpiBenDays">0</div>
             </div>
             <div class="calc-kpi rose">
               <div class="k-lbl">कमी वाली सामग्रियाँ</div>
               <div class="k-val text-rose" id="mKpiShortCount">0</div>
-            </div>
-            <div class="calc-kpi amber">
-              <div class="k-lbl">कुल आवश्यकता अनुमानित लागत</div>
-              <div class="k-val text-orange" id="mKpiTotalCost">₹0.00</div>
-            </div>
-            <div class="calc-kpi emerald">
-              <div class="k-lbl">केवल कमी खरीद लागत</div>
-              <div class="k-val text-emerald" id="mKpiShortCost">₹0.00</div>
             </div>
           </div>
 
@@ -1329,7 +1292,6 @@
                   <th class="bg-amber-soft">माह की आवश्यकता</th>
                   <th>वर्तमान शेष स्टॉक</th>
                   <th>स्थिति (कमी / अधिक)</th>
-                  <th>अनुमानित लागत (₹)</th>
                 </tr>
               </thead>
               <tbody id="monthlyCalcTableBody"></tbody>
@@ -1337,74 +1299,8 @@
           </div>
 
           <div class="form-footer no-print">
-            <span style="font-size:12px; color:#475569;">लागत गणना के लिए 'लागत / खरीद बिल' टैब में प्रति इकाई दर (₹) भरें।</span>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" onclick="sendMonthlyToBill('shortage')" class="btn btn-rose btn-sm">कमी की मात्रा बिल में भरें</button>
-              <button type="button" onclick="sendMonthlyToBill('needed')" class="btn btn-indigo btn-sm">कुल आवश्यकता बिल में भरें</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUB-VIEW 5C: COST / BILL CALCULATOR -->
-      <div id="calc-sec-bill" class="card hidden">
-        <div class="card-header neutral">
-          <div>
-            <div class="card-title">खाद्यान्न लागत एवं खरीद बिल कैलकुलेटर (₹)</div>
-            <div class="card-desc">मात्रा × प्रति किग्रा/पैकेट दर (₹) से कुल खरीद राशि और बजट से शेष अपने-आप निकालें।</div>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
-            <button type="button" onclick="saveBillAndPrices()" class="btn btn-emerald btn-sm">दर व बिल सुरक्षित करें</button>
-            <button type="button" onclick="exportBillCSV()" class="btn btn-indigo btn-sm">⬇ बिल CSV</button>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="box-subtle no-print" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <strong style="font-size:12px; color:#334155;">एक क्लिक में मात्रा भरें:</strong>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              <button type="button" onclick="fillBillQuantities('received')" class="btn btn-amber-soft btn-sm">प्राप्त स्टॉक भरें</button>
-              <button type="button" onclick="fillBillQuantities('spent')" class="btn btn-indigo-soft btn-sm">कुल खर्च भरें</button>
-              <button type="button" onclick="fillBillQuantities('shortage')" class="btn btn-rose-soft btn-sm">मासिक कमी भरें</button>
-              <button type="button" onclick="fillBillQuantities('clear')" class="btn btn-slate btn-sm">मात्रा 0 करें</button>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table class="calc-table bill-table">
-              <thead>
-                <tr>
-                  <th>क्र.</th>
-                  <th class="name-col">खाद्यान्न सामग्री</th>
-                  <th>मात्रा (kg / pkt)</th>
-                  <th>दर (₹ / इकाई)</th>
-                  <th class="bg-emerald-soft">राशि (₹)</th>
-                </tr>
-              </thead>
-              <tbody id="billCalcTableBody"></tbody>
-            </table>
-          </div>
-
-          <div class="bill-summary-grid">
-            <div>
-              <label class="field-label">सामग्री उप-योग (₹)</label>
-              <input type="text" id="billSubtotalDisplay" readonly value="₹0.00" />
-            </div>
-            <div>
-              <label class="field-label">अतिरिक्त खर्च (ढुलाई/अन्य ₹)</label>
-              <input type="number" step="0.01" min="0" id="billExtraCost" value="0" oninput="recalcBillTotals(true)" />
-            </div>
-            <div class="bill-total-box">
-              <div class="lbl">कुल बिल राशि (Grand Total)</div>
-              <div class="val" id="billGrandTotalDisplay">₹0.00</div>
-            </div>
-            <div>
-              <label class="field-label">उपलब्ध बजट / बैंक राशि (₹)</label>
-              <input type="number" step="0.01" min="0" id="billBudgetAmount" value="0" oninput="recalcBillTotals(true)" />
-            </div>
-            <div class="bill-total-box" id="billDiffBox" style="background:#065f46;">
-              <div class="lbl" id="billDiffLabel">बचा हुआ बजट</div>
-              <div class="val" id="billDiffDisplay">₹0.00</div>
-            </div>
+            <span style="font-size:12px; color:#475569;">आवश्यकता और स्टॉक कमी देखने के लिए 'राशन दर सेटिंग' में प्रति लाभार्थी ग्राम दर भरें।</span>
+            <button type="button" onclick="switchCalcSection('rates')" class="btn btn-indigo-soft btn-sm">⚙ राशन दर बदलें</button>
           </div>
         </div>
       </div>
@@ -1455,23 +1351,9 @@
       return rates;
     }
 
-    function getEmptyNumberMap() {
-      const map = {};
-      ITEMS_CONFIG.forEach(item => {
-        map[item.id] = 0;
-      });
-      return map;
-    }
-
     function ensureCalcState(state) {
       if (!state.rationRates || typeof state.rationRates !== 'object') {
         state.rationRates = getEmptyRationRates();
-      }
-      if (!state.unitPrices || typeof state.unitPrices !== 'object') {
-        state.unitPrices = getEmptyNumberMap();
-      }
-      if (!state.billQty || typeof state.billQty !== 'object') {
-        state.billQty = getEmptyNumberMap();
       }
       ITEMS_CONFIG.forEach(item => {
         if (!state.stock[item.id]) {
@@ -1485,12 +1367,12 @@
             curRate[cat.key] = Math.max(0, Number(curRate[cat.key]) || 0);
           });
         }
-        state.unitPrices[item.id] = Math.max(0, Number(state.unitPrices[item.id]) || 0);
-        state.billQty[item.id] = Math.max(0, Number(state.billQty[item.id]) || 0);
       });
       if (typeof state.autoCalcEnabled !== 'boolean') state.autoCalcEnabled = true;
-      state.billExtra = Math.max(0, Number(state.billExtra) || 0);
-      state.billBudget = Math.max(0, Number(state.billBudget) || 0);
+      delete state.unitPrices;
+      delete state.billQty;
+      delete state.billExtra;
+      delete state.billBudget;
       if (typeof state.monthlyDays !== 'number' || state.monthlyDays < 1) {
         state.monthlyDays = Number(state.center?.fedDays) > 0 ? Number(state.center.fedDays) : 25;
       }
@@ -1530,10 +1412,6 @@
         stock: stock,
         entries: [],
         rationRates: getEmptyRationRates(),
-        unitPrices: getEmptyNumberMap(),
-        billQty: getEmptyNumberMap(),
-        billExtra: 0,
-        billBudget: 0,
         autoCalcEnabled: true,
         monthlyDays: 25
       });
@@ -1617,7 +1495,6 @@
       if (tabName === 'calc') {
         renderRationRatesTable();
         renderMonthlyCalc();
-        renderBillCalcTable();
       }
     }
 
@@ -1681,7 +1558,6 @@
       renderRegisterTable();
       renderRationRatesTable();
       renderMonthlyCalc();
-      renderBillCalcTable();
     }
 
     function autoSetHindiDay() {
@@ -2221,16 +2097,11 @@
       triggerWebViewDownload(rows.join('\n'), 'text/csv', fileName);
     }
 
-    // ===== AUTO CALCULATORS (Ration, Monthly, Cost/Bill, Quick Math) =====
+    // ===== AUTO CALCULATORS (Ration, Monthly, Quick Math) =====
     function roundNum(val, decimals = 3) {
       const n = Number(val) || 0;
       const rounded = Number(n.toFixed(decimals));
       return Object.is(rounded, -0) ? 0 : rounded;
-    }
-
-    function fmtRupee(val) {
-      const n = Number(val) || 0;
-      return '₹' + n.toFixed(2);
     }
 
     function getRegisteredAtt() {
@@ -2267,23 +2138,19 @@
     }
 
     function switchCalcSection(sec) {
-      currentCalcSection = sec;
-      ['rates', 'monthly', 'bill'].forEach(key => {
+      currentCalcSection = sec === 'monthly' ? 'monthly' : 'rates';
+      ['rates', 'monthly'].forEach(key => {
         const card = document.getElementById(`calc-sec-${key}`);
         const btn = document.getElementById(`subtab-${key}`);
-        if (card) card.classList.toggle('hidden', key !== sec);
-        if (btn) btn.classList.toggle('active', key === sec);
+        if (card) card.classList.toggle('hidden', key !== currentCalcSection);
+        if (btn) btn.classList.toggle('active', key === currentCalcSection);
       });
-      if (sec === 'rates') renderRationRatesTable();
-      if (sec === 'monthly') renderMonthlyCalc();
-      if (sec === 'bill') renderBillCalcTable();
+      if (currentCalcSection === 'rates') renderRationRatesTable();
+      if (currentCalcSection === 'monthly') renderMonthlyCalc();
     }
 
-    function openCalcSection(sec, billPreset) {
+    function openCalcSection(sec) {
       switchTab('calc');
-      if (billPreset) {
-        fillBillQuantities(billPreset, true);
-      }
       switchCalcSection(sec);
     }
 
@@ -2445,8 +2312,6 @@
       const summary = getStockSummary();
 
       let shortCount = 0;
-      let totalCost = 0;
-      let shortCost = 0;
 
       const rows = ITEMS_CONFIG.map(item => {
         const daily = computeAutoSpentForAttendance(item, att);
@@ -2454,18 +2319,13 @@
         const balance = summary[item.id].balance;
         const diff = roundNum(balance - monthly, item.decimals);
         const shortage = Math.max(0, roundNum(monthly - balance, item.decimals));
-        const unitPrice = Number(appState.unitPrices[item.id]) || 0;
-        const itemTotalCost = monthly * unitPrice;
-        const itemShortCost = shortage * unitPrice;
 
         if (shortage > 0) shortCount++;
-        totalCost += itemTotalCost;
-        shortCost += itemShortCost;
 
-        return { item, daily, monthly, balance, diff, shortage, unitPrice, itemTotalCost, itemShortCost };
+        return { item, daily, monthly, balance, diff, shortage };
       });
 
-      return { days, benDays: benSum * days, shortCount, totalCost, shortCost, rows };
+      return { days, benDays: benSum * days, shortCount, rows };
     }
 
     function renderMonthlyCalc() {
@@ -2473,15 +2333,13 @@
       if (!tbody) return;
       const data = computeMonthlyRows();
 
+      const daysKpiEl = document.getElementById('mKpiDays');
       const benDaysEl = document.getElementById('mKpiBenDays');
       const shortCountEl = document.getElementById('mKpiShortCount');
-      const totalCostEl = document.getElementById('mKpiTotalCost');
-      const shortCostEl = document.getElementById('mKpiShortCost');
 
+      if (daysKpiEl) daysKpiEl.textContent = data.days;
       if (benDaysEl) benDaysEl.textContent = data.benDays;
       if (shortCountEl) shortCountEl.textContent = data.shortCount;
-      if (totalCostEl) totalCostEl.textContent = fmtRupee(data.totalCost);
-      if (shortCostEl) shortCostEl.textContent = fmtRupee(data.shortCost);
 
       tbody.innerHTML = '';
       data.rows.forEach((r, idx) => {
@@ -2499,26 +2357,15 @@
           <td class="bg-amber-soft"><strong>${fmtQty(r.monthly, r.item.decimals)}</strong></td>
           <td>${fmtQty(r.balance, r.item.decimals)}</td>
           <td>${statusHtml}</td>
-          <td>${fmtRupee(r.itemTotalCost)}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    function sendMonthlyToBill(mode) {
-      const data = computeMonthlyRows();
-      data.rows.forEach(r => {
-        appState.billQty[r.item.id] = mode === 'shortage' ? r.shortage : r.monthly;
-      });
-      persistState();
-      switchCalcSection('bill');
-      showToast(mode === 'shortage' ? 'मासिक कमी की मात्रा बिल कैलकुलेटर में भर दी गई!' : 'कुल मासिक आवश्यकता बिल कैलकुलेटर में भर दी गई!');
-    }
-
     function exportMonthlyCSV() {
       const data = computeMonthlyRows();
       const rows = [
-        ['क्र.', 'खाद्यान्न सामग्री', 'इकाई', '1 दिन की खपत', `माह की आवश्यकता (${data.days} दिन)`, 'वर्तमान शेष स्टॉक', 'कमी', 'अनुमानित लागत (₹)'].join(',')
+        ['क्र.', 'खाद्यान्न सामग्री', 'इकाई', '1 दिन की खपत', `माह की आवश्यकता (${data.days} दिन)`, 'वर्तमान शेष स्टॉक', 'कमी'].join(',')
       ];
       data.rows.forEach((r, idx) => {
         rows.push([
@@ -2528,153 +2375,10 @@
           fmtQty(r.daily, r.item.decimals),
           fmtQty(r.monthly, r.item.decimals),
           fmtQty(r.balance, r.item.decimals),
-          fmtQty(r.shortage, r.item.decimals),
-          r.itemTotalCost.toFixed(2)
+          fmtQty(r.shortage, r.item.decimals)
         ].join(','));
       });
-      rows.push(['', '"कुल योग"', '', '', '', '', '', data.totalCost.toFixed(2)].join(','));
       triggerWebViewDownload(rows.join('\n'), 'text/csv', `Anganwadi_Monthly_Plan_${data.days}days.csv`);
-    }
-
-    // ---- 5C: Cost / Purchase Bill Calculator ----
-    function renderBillCalcTable() {
-      const tbody = document.getElementById('billCalcTableBody');
-      if (!tbody) return;
-      tbody.innerHTML = '';
-
-      ITEMS_CONFIG.forEach((item, idx) => {
-        const step = item.decimals === 0 ? '1' : '0.001';
-        const qty = Number(appState.billQty[item.id]) || 0;
-        const price = Number(appState.unitPrices[item.id]) || 0;
-        const amt = qty * price;
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${idx + 1}</td>
-          <td class="name-col"><strong>${item.name}</strong> <span style="color:#64748b; font-size:10px;">(${item.unit})</span></td>
-          <td><input type="number" step="${step}" min="0" id="bill_qty_${item.id}" value="${qty}" oninput="onBillRowInput('${item.id}')" /></td>
-          <td><input type="number" step="0.01" min="0" id="bill_price_${item.id}" value="${price}" oninput="onBillRowInput('${item.id}')" /></td>
-          <td class="bg-emerald-soft"><strong id="bill_amt_${item.id}">${fmtRupee(amt)}</strong></td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      const extraEl = document.getElementById('billExtraCost');
-      const budgetEl = document.getElementById('billBudgetAmount');
-      if (extraEl) extraEl.value = appState.billExtra || 0;
-      if (budgetEl) budgetEl.value = appState.billBudget || 0;
-      recalcBillTotals(false);
-    }
-
-    function onBillRowInput(itemId) {
-      const qtyEl = document.getElementById(`bill_qty_${itemId}`);
-      const priceEl = document.getElementById(`bill_price_${itemId}`);
-      const amtEl = document.getElementById(`bill_amt_${itemId}`);
-      const qty = Math.max(0, Number(qtyEl?.value) || 0);
-      const price = Math.max(0, Number(priceEl?.value) || 0);
-      appState.billQty[itemId] = qty;
-      appState.unitPrices[itemId] = price;
-      if (amtEl) amtEl.textContent = fmtRupee(qty * price);
-      recalcBillTotals(true);
-    }
-
-    function recalcBillTotals(shouldPersist = false) {
-      let subtotal = 0;
-      ITEMS_CONFIG.forEach(item => {
-        subtotal += (Number(appState.billQty[item.id]) || 0) * (Number(appState.unitPrices[item.id]) || 0);
-      });
-      const extra = Math.max(0, Number(document.getElementById('billExtraCost')?.value) || 0);
-      const budget = Math.max(0, Number(document.getElementById('billBudgetAmount')?.value) || 0);
-      appState.billExtra = extra;
-      appState.billBudget = budget;
-
-      const grandTotal = subtotal + extra;
-      const diff = budget - grandTotal;
-
-      const subEl = document.getElementById('billSubtotalDisplay');
-      const grandEl = document.getElementById('billGrandTotalDisplay');
-      const diffEl = document.getElementById('billDiffDisplay');
-      const diffLbl = document.getElementById('billDiffLabel');
-      const diffBox = document.getElementById('billDiffBox');
-
-      if (subEl) subEl.value = fmtRupee(subtotal);
-      if (grandEl) grandEl.textContent = fmtRupee(grandTotal);
-      if (diffEl && diffLbl && diffBox) {
-        if (budget === 0) {
-          diffBox.style.background = '#334155';
-          diffLbl.textContent = 'बजट शेष (बजट भरें)';
-          diffEl.textContent = '₹0.00';
-        } else if (diff >= 0) {
-          diffBox.style.background = '#065f46';
-          diffLbl.textContent = 'बचा हुआ बजट';
-          diffEl.textContent = fmtRupee(diff);
-        } else {
-          diffBox.style.background = '#9f1239';
-          diffLbl.textContent = 'अतिरिक्त आवश्यक राशि';
-          diffEl.textContent = fmtRupee(Math.abs(diff));
-        }
-      }
-
-      if (shouldPersist) persistState();
-    }
-
-    function fillBillQuantities(mode, silent = false) {
-      const summary = getStockSummary();
-      if (mode === 'shortage') {
-        const data = computeMonthlyRows();
-        data.rows.forEach(r => { appState.billQty[r.item.id] = r.shortage; });
-      } else {
-        ITEMS_CONFIG.forEach(item => {
-          if (mode === 'received') appState.billQty[item.id] = summary[item.id].received;
-          else if (mode === 'spent') appState.billQty[item.id] = roundNum(summary[item.id].spent, item.decimals);
-          else appState.billQty[item.id] = 0;
-        });
-      }
-      persistState();
-      renderBillCalcTable();
-      if (!silent) {
-        const labels = {
-          received: 'प्राप्त स्टॉक मात्रा भर दी गई!',
-          spent: 'कुल खर्च मात्रा भर दी गई!',
-          shortage: 'मासिक कमी की मात्रा भर दी गई!',
-          clear: 'सभी बिल मात्राएँ 0 कर दी गईं।'
-        };
-        showToast(labels[mode] || 'मात्रा अपडेट हुई');
-      }
-    }
-
-    function saveBillAndPrices() {
-      ITEMS_CONFIG.forEach(item => {
-        const qtyEl = document.getElementById(`bill_qty_${item.id}`);
-        const priceEl = document.getElementById(`bill_price_${item.id}`);
-        if (qtyEl) appState.billQty[item.id] = Math.max(0, Number(qtyEl.value) || 0);
-        if (priceEl) appState.unitPrices[item.id] = Math.max(0, Number(priceEl.value) || 0);
-      });
-      recalcBillTotals(true);
-      renderMonthlyCalc();
-      showToast('खरीद दरें (₹) और बिल सुरक्षित कर लिए गए!');
-    }
-
-    function exportBillCSV() {
-      let subtotal = 0;
-      const rows = [['क्र.', 'खाद्यान्न सामग्री', 'इकाई', 'मात्रा', 'दर (₹/इकाई)', 'राशि (₹)'].join(',')];
-      ITEMS_CONFIG.forEach((item, idx) => {
-        const qty = Number(appState.billQty[item.id]) || 0;
-        const price = Number(appState.unitPrices[item.id]) || 0;
-        const amt = qty * price;
-        subtotal += amt;
-        rows.push([idx + 1, `"${item.name}"`, item.unit, fmtQty(qty, item.decimals), price.toFixed(2), amt.toFixed(2)].join(','));
-      });
-      const extra = Number(appState.billExtra) || 0;
-      const grand = subtotal + extra;
-      const budget = Number(appState.billBudget) || 0;
-      rows.push(['', '"उप-योग (Subtotal)"', '', '', '', subtotal.toFixed(2)].join(','));
-      rows.push(['', '"अतिरिक्त खर्च (ढुलाई/अन्य)"', '', '', '', extra.toFixed(2)].join(','));
-      rows.push(['', '"कुल बिल राशि (Grand Total)"', '', '', '', grand.toFixed(2)].join(','));
-      if (budget > 0) {
-        rows.push(['', '"उपलब्ध बजट"', '', '', '', budget.toFixed(2)].join(','));
-        rows.push(['', '"शेष / अंतर"', '', '', '', (budget - grand).toFixed(2)].join(','));
-      }
-      triggerWebViewDownload(rows.join('\n'), 'text/csv', `Anganwadi_Purchase_Bill_${appState.center.code || 'bill'}.csv`);
     }
 
     // ---- In-App Quick Math Calculator (Safe Parser, No eval) ----
