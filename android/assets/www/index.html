@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी (ICDS - 100% Offline v1.5.0)</title>
+  <title>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी (ICDS - 100% Offline v1.6.0)</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#c2410c" />
   <link rel="icon" href="icon-192.png" />
@@ -1032,6 +1032,42 @@
       text-align: center;
     }
 
+    /* Poshan Tracker Helper (Tab 6) */
+    .btn-teal { background: #0f766e; color: #fff; }
+    .btn-teal:hover { background: #115e59; }
+    .pt-disclaimer {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .pt-att-5 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .pt-att-5 { grid-template-columns: repeat(5, 1fr); }
+    }
+    .pt-summary-box {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    @media (max-width: 640px) {
+      #view-poshan .calc-kpi-row { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+
     #printRoot { display: none; }
 
     @media print {
@@ -1284,13 +1320,14 @@
         <div class="brand">
           <div class="brand-badge">ICDS</div>
           <div>
-            <div class="brand-sub">समेकित बाल विकास सेवा परियोजना (100% Offline • v1.5.0)</div>
+            <div class="brand-sub">समेकित बाल विकास सेवा परियोजना (100% Offline • v1.6.0)</div>
             <h1>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी</h1>
             <div class="brand-meta" id="headerSubtitle">केन्द्र: नया केन्द्र (विवरण दर्ज करें) • माह: -</div>
           </div>
         </div>
 
         <div class="header-actions no-print">
+          <button type="button" onclick="openPoshanTrackerApp()" class="btn btn-teal">📲 पोषण ट्रैकर</button>
           <button type="button" onclick="openQuickCalc()" class="btn btn-indigo">🧮 कैलकुलेटर</button>
           <button onclick="exportToExcel()" class="btn btn-emerald">⬇ Excel डाउनलोड (.xls)</button>
           <button onclick="exportToCSV()" class="btn btn-glass">CSV शीट</button>
@@ -1307,6 +1344,7 @@
           <button onclick="switchTab('stock')" id="tab-stock" class="tab-btn">3. खाद्यान्न स्टॉक (पूर्व अवशेष व प्राप्त)</button>
           <button onclick="switchTab('center')" id="tab-center" class="tab-btn">4. केन्द्र एवं लाभार्थी विवरण</button>
           <button onclick="switchTab('calc')" id="tab-calc" class="tab-btn">5. ऑटो कैलकुलेटर (राशन/माह)</button>
+          <button onclick="switchTab('poshan')" id="tab-poshan" class="tab-btn">6. पोषण ट्रैकर</button>
         </div>
       </div>
     </nav>
@@ -1759,6 +1797,177 @@
       </div>
     </section>
 
+    <!-- TAB 6: POSHAN TRACKER LAUNCHER & OFFLINE HELPER -->
+    <section id="view-poshan" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card">
+        <div class="card-header" style="background:linear-gradient(135deg,#ecfdf5,#eef2ff); border-bottom:1px solid #a7f3d0;">
+          <div>
+            <div class="card-title">📲 Poshan Tracker (पोषण ट्रैकर) — क्विक लॉन्च व ऑफ़लाइन हेल्पर</div>
+            <div class="card-desc">आधिकारिक ऐप एक क्लिक में खोलें और दैनिक एंट्री के लिए सारांश ऑफ़लाइन तैयार व कॉपी करें।</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+            <button type="button" onclick="openPoshanTrackerApp()" class="btn btn-teal">📲 Poshan Tracker खोलें</button>
+            <button type="button" onclick="openPoshanWebPortal()" class="btn btn-slate btn-sm">🌐 वेब पोर्टल</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="pt-disclaimer">
+            <strong>महत्वपूर्ण सूचना (Unofficial Offline Tool):</strong> यह ऐप किसी सरकारी विभाग या आधिकारिक Poshan Tracker से सीधा जुड़ा/सिंक नहीं है और कोई लॉगिन या इंटरनेट अनुमति नहीं माँगता। नीचे दर्ज डेटा केवल आपके फ़ोन में ऑफ़लाइन सुरक्षित रहता है — आप एक क्लिक में सारांश कॉपी करके आधिकारिक <strong>Poshan Tracker</strong> ऐप में आसानी से भर सकते हैं।
+          </div>
+
+          <div class="box-subtle">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong style="font-size:13px;">1. दैनिक ट्रैकिंग विवरण (Daily Tracking / THR / HCM)</strong>
+              <button type="button" onclick="loadDailyIntoPoshan(true)" class="btn btn-indigo-soft btn-sm">⚡ टैब 1 से उपस्थिति लाएँ</button>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label class="field-label">दिनांक (Date)</label>
+                <input type="date" id="ptDate" onchange="onPoshanDateChange()" />
+              </div>
+              <div>
+                <label class="field-label">AWC खुला? (Centre Opened)</label>
+                <select id="ptAwcOpen" class="ps-select" onchange="updatePoshanSummaryPreview()">
+                  <option value="yes">हाँ, खुला था</option>
+                  <option value="no">नहीं (बंद)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">रेसिपी / मेनू</label>
+                <input type="text" id="ptRecipe" placeholder="जैसे: खिचड़ी, हलवा..." oninput="updatePoshanSummaryPreview()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-att">
+            <div class="att-box amber">
+              <label style="color:#92400e;">सुबह का नाश्ता</label>
+              <input type="number" min="0" id="ptMorningSnacks" value="0" oninput="updatePoshanSummaryPreview()" />
+            </div>
+            <div class="att-box emerald">
+              <label class="text-emerald">गर्म भोजन (HCM)</label>
+              <input type="number" min="0" id="ptHcm" value="0" oninput="updatePoshanSummaryPreview()" />
+            </div>
+            <div class="att-box purple">
+              <label style="color:#6b21a8;">THR वितरण संख्या</label>
+              <input type="number" min="0" id="ptThr" value="0" oninput="updatePoshanSummaryPreview()" />
+            </div>
+            <div class="att-box">
+              <label>गृह भेंट (Home Visits)</label>
+              <input type="number" min="0" id="ptHomeVisits" value="0" oninput="updatePoshanSummaryPreview()" />
+            </div>
+            <div class="att-box">
+              <label>ग्रोथ मॉनिटरिंग (मापन)</label>
+              <input type="number" min="0" id="ptGrowthMon" value="0" oninput="updatePoshanSummaryPreview()" />
+            </div>
+            <div class="att-box rose">
+              <label class="text-rose">SAM / MAM</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+                <input type="number" min="0" id="ptSam" value="0" title="SAM" placeholder="SAM" style="padding:7px 5px; font-size:13px;" oninput="updatePoshanSummaryPreview()" />
+                <input type="number" min="0" id="ptMam" value="0" title="MAM" placeholder="MAM" style="padding:7px 5px; font-size:13px;" oninput="updatePoshanSummaryPreview()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="box-subtle">
+            <strong style="display:block; font-size:12px; color:#334155; margin-bottom:8px;">2. लाभार्थी उपस्थिति (Poshan Tracker मिलान हेतु)</strong>
+            <div class="pt-att-5">
+              <div>
+                <label class="field-label">महिलाएँ (PW/LM)</label>
+                <input type="number" min="0" id="ptWomen" value="0" oninput="updatePoshanSummaryPreview()" />
+              </div>
+              <div>
+                <label class="field-label">&lt;3 अति कुपो.</label>
+                <input type="number" min="0" id="ptU3Red" value="0" oninput="updatePoshanSummaryPreview()" />
+              </div>
+              <div>
+                <label class="field-label">&lt;3 अन्य</label>
+                <input type="number" min="0" id="ptU3Other" value="0" oninput="updatePoshanSummaryPreview()" />
+              </div>
+              <div>
+                <label class="field-label">3–6 वर्ष बच्चे</label>
+                <input type="number" min="0" id="ptC3to6" value="0" oninput="updatePoshanSummaryPreview()" />
+              </div>
+              <div>
+                <label class="field-label">किशोरी बालिका</label>
+                <input type="number" min="0" id="ptKishori" value="0" oninput="updatePoshanSummaryPreview()" />
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:12px;">
+              <label class="ps-check"><input type="checkbox" id="ptEcce" onchange="updatePoshanSummaryPreview()" /><span>ECCE / प्री-स्कूल गतिविधि पूर्ण</span></label>
+              <label class="ps-check"><input type="checkbox" id="ptVhsnd" onchange="updatePoshanSummaryPreview()" /><span>टीकाकरण / VHSND / CBE दिवस</span></label>
+            </div>
+            <div style="margin-top:10px;">
+              <label class="field-label">अतिरिक्त नोट (वैकल्पिक)</label>
+              <input type="text" id="ptNotes" placeholder="जैसे: वजन अभियान, पोषण दिवस, विशेष सूचना..." oninput="updatePoshanSummaryPreview()" />
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <strong style="font-size:13px;">3. कॉपी-रेडी Poshan Tracker सारांश</strong>
+              <button type="button" onclick="copyPoshanSummary()" class="btn btn-indigo btn-sm">📋 सारांश कॉपी करें</button>
+            </div>
+            <textarea id="ptSummaryPreview" class="pt-summary-box" readonly rows="10"></textarea>
+          </div>
+
+          <div class="form-footer no-print">
+            <button type="button" onclick="copyPoshanSummary(); openPoshanTrackerApp();" class="btn btn-teal">📋 कॉपी करें व Poshan Tracker खोलें</button>
+            <button type="button" onclick="savePoshanRecord()" class="btn btn-primary">💾 दैनिक रिकॉर्ड सेव करें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header neutral">
+          <div>
+            <div class="card-title">सहेजे गए पोषण ट्रैकर दैनिक रिकॉर्ड (History)</div>
+            <div class="card-desc">ऑफ़लाइन सेव की गई तारीखवार सूची — किसी भी तारीख को दोबारा खोलें, कॉपी करें या CSV डाउनलोड करें।</div>
+          </div>
+          <button type="button" onclick="exportPoshanCSV()" class="btn btn-emerald btn-sm no-print">⬇ पोषण ट्रैकर CSV</button>
+        </div>
+        <div class="card-body">
+          <div class="calc-kpi-row" style="grid-template-columns:repeat(4,1fr);">
+            <div class="calc-kpi indigo">
+              <div class="k-lbl">कुल सेव दिवस</div>
+              <div class="k-val text-indigo" id="ptKpiDays">0</div>
+            </div>
+            <div class="calc-kpi emerald">
+              <div class="k-lbl">औसत HCM</div>
+              <div class="k-val text-emerald" id="ptKpiAvgHcm">0</div>
+            </div>
+            <div class="calc-kpi amber">
+              <div class="k-lbl">कुल THR</div>
+              <div class="k-val text-orange" id="ptKpiThr">0</div>
+            </div>
+            <div class="calc-kpi rose">
+              <div class="k-lbl">कुल गृह भेंट</div>
+              <div class="k-val text-rose" id="ptKpiHomeVisits">0</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>दिनांक</th>
+                  <th>AWC खुला</th>
+                  <th>नाश्ता</th>
+                  <th>HCM</th>
+                  <th>THR</th>
+                  <th>गृह भेंट</th>
+                  <th>ग्रोथ मापन</th>
+                  <th>ECCE / VHSND</th>
+                  <th>कार्य</th>
+                </tr>
+              </thead>
+              <tbody id="ptHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <button type="button" id="fabCalcBtn" class="no-print" onclick="openQuickCalc()" title="क्विक कैलकुलेटर खोलें">
@@ -1846,6 +2055,9 @@
       }
       if (typeof ensurePrintSettings === 'function') {
         ensurePrintSettings(state);
+      }
+      if (!state.poshanRecords || typeof state.poshanRecords !== 'object' || Array.isArray(state.poshanRecords)) {
+        state.poshanRecords = {};
       }
       return state;
     }
@@ -1948,7 +2160,7 @@
     });
 
     function switchTab(tabName) {
-      ['daily', 'register', 'stock', 'center', 'calc'].forEach(t => {
+      ['daily', 'register', 'stock', 'center', 'calc', 'poshan'].forEach(t => {
         const viewEl = document.getElementById(`view-${t}`);
         const btnEl = document.getElementById(`tab-${t}`);
         if (t === tabName) {
@@ -1967,6 +2179,7 @@
         renderRationRatesTable();
         renderMonthlyCalc();
       }
+      if (tabName === 'poshan') renderPoshanTab();
     }
 
     function fmtQty(val, decimals = 3) {
@@ -2029,6 +2242,7 @@
       renderRegisterTable();
       renderRationRatesTable();
       renderMonthlyCalc();
+      renderPoshanTab();
     }
 
     function autoSetHindiDay() {
@@ -3784,6 +3998,315 @@
       }
     });
 
+    // ===== POSHAN TRACKER LAUNCHER & OFFLINE HELPER =====
+    function openPoshanTrackerApp() {
+      if (window.AndroidAPI && typeof window.AndroidAPI.openPoshanTracker === 'function') {
+        window.AndroidAPI.openPoshanTracker();
+        return;
+      }
+      const playUrl = 'https://play.google.com/store/apps/details?id=com.poshantracker';
+      window.open(playUrl, '_blank', 'noopener,noreferrer');
+      showToast('आधिकारिक Poshan Tracker (Play Store) खोला जा रहा है');
+    }
+
+    function openPoshanWebPortal() {
+      if (window.AndroidAPI && typeof window.AndroidAPI.openPoshanWeb === 'function') {
+        window.AndroidAPI.openPoshanWeb();
+        return;
+      }
+      window.open('https://www.poshantracker.in/', '_blank', 'noopener,noreferrer');
+      showToast('आधिकारिक Poshan Tracker वेब पोर्टल खोला जा रहा है');
+    }
+
+    function ensurePoshanRecords(state) {
+      if (!state.poshanRecords || typeof state.poshanRecords !== 'object' || Array.isArray(state.poshanRecords)) {
+        state.poshanRecords = {};
+      }
+      return state.poshanRecords;
+    }
+
+    function getEmptyPoshanRecord(dateVal) {
+      return {
+        date: dateVal || new Date().toISOString().split('T')[0],
+        awcOpen: true,
+        morningSnacks: 0,
+        hcm: 0,
+        thr: 0,
+        women: 0,
+        u3Red: 0,
+        u3Other: 0,
+        c3to6: 0,
+        kishori: 0,
+        ecce: false,
+        homeVisits: 0,
+        growthMon: 0,
+        sam: 0,
+        mam: 0,
+        vhsnd: false,
+        recipe: '',
+        notes: ''
+      };
+    }
+
+    function readPoshanFormRecord() {
+      const dateVal = document.getElementById('ptDate')?.value || new Date().toISOString().split('T')[0];
+      return {
+        date: dateVal,
+        awcOpen: (document.getElementById('ptAwcOpen')?.value || 'yes') === 'yes',
+        morningSnacks: Math.max(0, Number(document.getElementById('ptMorningSnacks')?.value) || 0),
+        hcm: Math.max(0, Number(document.getElementById('ptHcm')?.value) || 0),
+        thr: Math.max(0, Number(document.getElementById('ptThr')?.value) || 0),
+        women: Math.max(0, Number(document.getElementById('ptWomen')?.value) || 0),
+        u3Red: Math.max(0, Number(document.getElementById('ptU3Red')?.value) || 0),
+        u3Other: Math.max(0, Number(document.getElementById('ptU3Other')?.value) || 0),
+        c3to6: Math.max(0, Number(document.getElementById('ptC3to6')?.value) || 0),
+        kishori: Math.max(0, Number(document.getElementById('ptKishori')?.value) || 0),
+        ecce: Boolean(document.getElementById('ptEcce')?.checked),
+        homeVisits: Math.max(0, Number(document.getElementById('ptHomeVisits')?.value) || 0),
+        growthMon: Math.max(0, Number(document.getElementById('ptGrowthMon')?.value) || 0),
+        sam: Math.max(0, Number(document.getElementById('ptSam')?.value) || 0),
+        mam: Math.max(0, Number(document.getElementById('ptMam')?.value) || 0),
+        vhsnd: Boolean(document.getElementById('ptVhsnd')?.checked),
+        recipe: (document.getElementById('ptRecipe')?.value || '').trim(),
+        notes: (document.getElementById('ptNotes')?.value || '').trim()
+      };
+    }
+
+    function populatePoshanForm(rec) {
+      const r = Object.assign(getEmptyPoshanRecord(rec?.date), rec || {});
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+      setVal('ptDate', r.date);
+      setVal('ptAwcOpen', r.awcOpen ? 'yes' : 'no');
+      setVal('ptMorningSnacks', r.morningSnacks);
+      setVal('ptHcm', r.hcm);
+      setVal('ptThr', r.thr);
+      setVal('ptWomen', r.women);
+      setVal('ptU3Red', r.u3Red);
+      setVal('ptU3Other', r.u3Other);
+      setVal('ptC3to6', r.c3to6);
+      setVal('ptKishori', r.kishori);
+      setChk('ptEcce', r.ecce);
+      setVal('ptHomeVisits', r.homeVisits);
+      setVal('ptGrowthMon', r.growthMon);
+      setVal('ptSam', r.sam);
+      setVal('ptMam', r.mam);
+      setChk('ptVhsnd', r.vhsnd);
+      setVal('ptRecipe', r.recipe || '');
+      setVal('ptNotes', r.notes || '');
+      updatePoshanSummaryPreview();
+    }
+
+    function buildPoshanSummaryText(rec) {
+      const c = appState.center || {};
+      const parts = (rec.date || '').split('-');
+      const dispDate = parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : (rec.date || '-');
+      const attTot = (Number(rec.women) || 0) + (Number(rec.u3Red) || 0) + (Number(rec.u3Other) || 0) + (Number(rec.c3to6) || 0) + (Number(rec.kishori) || 0);
+      const centerLine = c.name ? `${c.name}${c.code ? ' (कोड: ' + c.code + ')' : ''}` : 'केन्द्र विवरण नहीं भरा गया';
+      const lines = [
+        `पोषण ट्रैकर दैनिक सारांश (${dispDate})`,
+        `केन्द्र: ${centerLine}`,
+        `AWC खुला: ${rec.awcOpen ? 'हाँ' : 'नहीं'}`,
+        `सुबह का नाश्ता: ${rec.morningSnacks} | गर्म भोजन (HCM): ${rec.hcm} | THR: ${rec.thr}`,
+        `उपस्थिति (कुल ${attTot}): महिलाएँ ${rec.women}, <3 अति कुपो. ${rec.u3Red}, <3 अन्य ${rec.u3Other}, 3–6 वर्ष ${rec.c3to6}, किशोरी ${rec.kishori}`,
+        `ECCE गतिविधि: ${rec.ecce ? 'पूर्ण' : 'नहीं'} | VHSND/CBE: ${rec.vhsnd ? 'हाँ' : 'नहीं'}`,
+        `गृह भेंट: ${rec.homeVisits} | ग्रोथ मॉनिटरिंग: ${rec.growthMon} | SAM: ${rec.sam} | MAM: ${rec.mam}`
+      ];
+      if (rec.recipe) lines.push(`मेनू / रेसिपी: ${rec.recipe}`);
+      if (rec.notes) lines.push(`नोट: ${rec.notes}`);
+      return lines.join('\n');
+    }
+
+    function updatePoshanSummaryPreview() {
+      const box = document.getElementById('ptSummaryPreview');
+      if (!box) return;
+      const rec = readPoshanFormRecord();
+      box.value = buildPoshanSummaryText(rec);
+    }
+
+    function onPoshanDateChange() {
+      const dateVal = document.getElementById('ptDate')?.value;
+      if (!dateVal) return;
+      const records = ensurePoshanRecords(appState);
+      if (records[dateVal]) {
+        populatePoshanForm(records[dateVal]);
+      } else {
+        const rec = getEmptyPoshanRecord(dateVal);
+        const entry = appState.entries.find(e => e.date === dateVal);
+        if (entry) {
+          const a = entry.att || {};
+          rec.women = Number(a.women) || 0;
+          rec.u3Red = Number(a.u3Red) || 0;
+          rec.u3Other = Number(a.u3Other) || 0;
+          rec.c3to6 = Number(a.c3to6) || 0;
+          rec.kishori = Number(a.kishori) || 0;
+          rec.hcm = rec.c3to6;
+          rec.morningSnacks = rec.c3to6;
+          rec.recipe = entry.recipe || '';
+        }
+        populatePoshanForm(rec);
+      }
+    }
+
+    function loadDailyIntoPoshan(showMsg = true) {
+      const dateVal = document.getElementById('ptDate')?.value || '';
+      let entry = appState.entries.find(e => e.date === dateVal);
+      if (!entry && appState.entries.length > 0) {
+        entry = appState.entries[appState.entries.length - 1];
+      }
+      if (!entry) {
+        if (showMsg) showToast('टैब 1 में अभी कोई दैनिक प्रविष्टि नहीं है', true);
+        return;
+      }
+      const a = entry.att || {};
+      const women = Number(a.women) || 0;
+      const u3Red = Number(a.u3Red) || 0;
+      const u3Other = Number(a.u3Other) || 0;
+      const c3to6 = Number(a.c3to6) || 0;
+      const kishori = Number(a.kishori) || 0;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal('ptWomen', women);
+      setVal('ptU3Red', u3Red);
+      setVal('ptU3Other', u3Other);
+      setVal('ptC3to6', c3to6);
+      setVal('ptKishori', kishori);
+      setVal('ptHcm', c3to6);
+      setVal('ptMorningSnacks', c3to6);
+      setVal('ptRecipe', entry.recipe || '');
+      updatePoshanSummaryPreview();
+      if (showMsg) showToast(`टैब 1 (${entry.date}) से उपस्थिति व मेनू भर दिया गया!`);
+    }
+
+    function savePoshanRecord() {
+      const rec = readPoshanFormRecord();
+      if (!rec.date) {
+        showToast('कृपया दिनांक चुनें', true);
+        return;
+      }
+      const records = ensurePoshanRecords(appState);
+      records[rec.date] = rec;
+      persistState();
+      renderPoshanHistory();
+      updatePoshanSummaryPreview();
+      showToast('पोषण ट्रैकर दैनिक सारांश सेव हो गया!');
+    }
+
+    function copyPoshanSummary(dateKey) {
+      let text = '';
+      if (dateKey && appState.poshanRecords?.[dateKey]) {
+        text = buildPoshanSummaryText(appState.poshanRecords[dateKey]);
+      } else {
+        text = document.getElementById('ptSummaryPreview')?.value || buildPoshanSummaryText(readPoshanFormRecord());
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('पोषण ट्रैकर सारांश कॉपी हो गया!');
+        }).catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function loadPoshanRecordToForm(dateKey) {
+      const rec = appState.poshanRecords?.[dateKey];
+      if (!rec) return;
+      populatePoshanForm(rec);
+      showToast(`रिकॉर्ड लोड हुआ: ${dateKey}`);
+    }
+
+    function deletePoshanRecord(dateKey) {
+      openConfirm('पोषण ट्रैकर रिकॉर्ड हटाएँ?', `क्या आप ${dateKey} का पोषण ट्रैकर सारांश हटाना चाहते हैं?`, () => {
+        const records = ensurePoshanRecords(appState);
+        delete records[dateKey];
+        persistState();
+        renderPoshanHistory();
+        showToast('रिकॉर्ड हटा दिया गया।');
+      });
+    }
+
+    function renderPoshanHistory() {
+      const records = ensurePoshanRecords(appState);
+      const keys = Object.keys(records).sort((a, b) => b.localeCompare(a));
+      let hcmSum = 0;
+      let thrSum = 0;
+      let hvSum = 0;
+      keys.forEach(k => {
+        const r = records[k];
+        hcmSum += Number(r.hcm) || 0;
+        thrSum += Number(r.thr) || 0;
+        hvSum += Number(r.homeVisits) || 0;
+      });
+      const avgHcm = keys.length > 0 ? Math.round(hcmSum / keys.length) : 0;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('ptKpiDays', keys.length);
+      setTxt('ptKpiAvgHcm', avgHcm);
+      setTxt('ptKpiThr', thrSum);
+      setTxt('ptKpiHomeVisits', hvSum);
+
+      const tbody = document.getElementById('ptHistoryBody');
+      if (!tbody) return;
+      if (keys.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="padding:18px; color:#64748b;">अभी कोई पोषण ट्रैकर रिकॉर्ड सेव नहीं है। ऊपर विवरण भरकर "सेव करें" दबाएँ।</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = keys.map(k => {
+        const r = records[k];
+        const parts = k.split('-');
+        const dispDate = parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : k;
+        const safeKey = escHtml(k);
+        return `
+          <tr>
+            <td style="white-space:nowrap; font-weight:700;">${escHtml(dispDate)}</td>
+            <td>${r.awcOpen ? '<span class="text-emerald" style="font-weight:700;">हाँ</span>' : '<span class="text-rose" style="font-weight:700;">नहीं</span>'}</td>
+            <td>${Number(r.morningSnacks) || 0}</td>
+            <td><strong>${Number(r.hcm) || 0}</strong></td>
+            <td>${Number(r.thr) || 0}</td>
+            <td>${Number(r.homeVisits) || 0}</td>
+            <td>${Number(r.growthMon) || 0}</td>
+            <td>${r.ecce ? '✓' : '-'} / ${r.vhsnd ? '✓' : '-'}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="link-btn" onclick="loadPoshanRecordToForm('${safeKey}')">खोलें</button>
+              <button type="button" class="link-btn" style="color:#4338ca; margin-left:6px;" onclick="copyPoshanSummary('${safeKey}')">कॉपी</button>
+              <button type="button" onclick="deletePoshanRecord('${safeKey}')" style="background:none; border:none; color:#be123c; font-weight:800; cursor:pointer; margin-left:6px;" title="हटाएँ">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportPoshanCSV() {
+      const records = ensurePoshanRecords(appState);
+      const keys = Object.keys(records).sort((a, b) => a.localeCompare(b));
+      const rows = [[
+        'दिनांक', 'AWC खुला', 'सुबह का नाश्ता', 'HCM (गर्म भोजन)', 'THR',
+        'महिलाएँ', '<3 अति कुपो.', '<3 अन्य', '3-6 वर्ष', 'किशोरी',
+        'ECCE', 'VHSND/CBE', 'गृह भेंट', 'ग्रोथ मॉनिटरिंग', 'SAM', 'MAM', 'मेनू', 'नोट'
+      ].join(',')];
+      keys.forEach(k => {
+        const r = records[k];
+        const q = v => `"${String(v || '').replace(/"/g, '""')}"`;
+        rows.push([
+          q(k), q(r.awcOpen ? 'हाँ' : 'नहीं'), r.morningSnacks || 0, r.hcm || 0, r.thr || 0,
+          r.women || 0, r.u3Red || 0, r.u3Other || 0, r.c3to6 || 0, r.kishori || 0,
+          q(r.ecce ? 'हाँ' : 'नहीं'), q(r.vhsnd ? 'हाँ' : 'नहीं'), r.homeVisits || 0, r.growthMon || 0,
+          r.sam || 0, r.mam || 0, q(r.recipe), q(r.notes)
+        ].join(','));
+      });
+      triggerWebViewDownload(rows.join('\n'), 'text/csv', `Poshan_Tracker_Summary_${appState.center.code || 'awc'}.csv`);
+    }
+
+    function renderPoshanTab() {
+      const dateEl = document.getElementById('ptDate');
+      if (dateEl && !dateEl.value) {
+        dateEl.value = new Date().toISOString().split('T')[0];
+        onPoshanDateChange();
+      } else {
+        updatePoshanSummaryPreview();
+      }
+      renderPoshanHistory();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       const todayIso = new Date().toISOString().split('T')[0];
       document.getElementById('entryDate').value = todayIso;
@@ -3791,6 +4314,12 @@
       loadRegisteredIntoMonthly();
       refreshAllUI();
       renderQuickCalc();
+      const ptDateEl = document.getElementById('ptDate');
+      if (ptDateEl) {
+        ptDateEl.value = todayIso;
+        onPoshanDateChange();
+      }
+      renderPoshanHistory();
       injectDynamicPrintStyle(ensurePrintSettings(appState));
       populatePrintRoot();
     });
