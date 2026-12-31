@@ -293,6 +293,11 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void printPage() {
+            printPageWithSetup("A4", true);
+        }
+
+        @JavascriptInterface
+        public void printPageWithSetup(String paperSize, boolean landscape) {
             runOnUiThread(() -> {
                 if (webView == null) return;
                 PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
@@ -300,10 +305,21 @@ public class MainActivity extends Activity {
                     showToast("प्रिंट सेवा उपलब्ध नहीं है");
                     return;
                 }
+                PrintAttributes.MediaSize baseSize = PrintAttributes.MediaSize.ISO_A4;
+                if ("A3".equalsIgnoreCase(paperSize)) {
+                    baseSize = PrintAttributes.MediaSize.ISO_A3;
+                } else if ("Legal".equalsIgnoreCase(paperSize)) {
+                    baseSize = PrintAttributes.MediaSize.NA_LEGAL;
+                }
+                PrintAttributes.MediaSize oriented = landscape
+                        ? baseSize.asLandscape()
+                        : baseSize.asPortrait();
+
                 String jobName = "Anganwadi_Bhandar_Panji";
                 PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter(jobName);
                 PrintAttributes attrs = new PrintAttributes.Builder()
-                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape())
+                        .setMediaSize(oriented)
+                        .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
                         .build();
                 pm.print(jobName, adapter, attrs);
             });

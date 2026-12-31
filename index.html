@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी (ICDS - 100% Offline v1.4.0)</title>
+  <title>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी (ICDS - 100% Offline v1.5.0)</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#c2410c" />
   <link rel="icon" href="icon-192.png" />
@@ -49,9 +49,9 @@
     /* Toast Notification */
     #toastBox {
       position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 100;
+      bottom: 18px;
+      left: 16px;
+      z-index: 120;
       max-width: 340px;
       background: #065f46;
       color: #fff;
@@ -759,10 +759,297 @@
     .qcalc-key.fn { background: #e2e8f0; color: #1e293b; }
     .qcalc-key.eq { background: #4338ca; color: #fff; border-color: #3730a3; }
 
+    /* Print Setup Modal & Live A4 Preview */
+    #printSetupModal {
+      position: fixed;
+      inset: 0;
+      z-index: 96;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .ps-dialog {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 1220px;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-light);
+    }
+    .ps-head {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ps-head h3 { font-size: 16px; font-weight: 700; }
+    .ps-head-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .ps-head-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ps-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+    }
+    @media (min-width: 960px) {
+      .ps-body {
+        grid-template-columns: 360px 1fr;
+        overflow: hidden;
+      }
+      .ps-controls, .ps-preview-pane { overflow-y: auto; }
+    }
+    .ps-controls {
+      padding: 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 960px) {
+      .ps-controls {
+        border-bottom: none;
+        border-right: 1px solid var(--border-light);
+      }
+    }
+    .ps-group {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ps-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ps-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ps-select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .ps-range-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ps-range-row input[type="range"] { flex: 1; accent-color: var(--primary); }
+    .ps-range-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      min-width: 44px;
+      text-align: right;
+    }
+    .ps-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .ps-chip-btn {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #1e293b;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ps-chip-btn:hover { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+    .ps-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 8px;
+    }
+    .ps-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #1e293b;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+    .ps-check input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .ps-checks.single-col { grid-template-columns: 1fr; }
+
+    .ps-preview-pane {
+      background: #475569;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 360px;
+    }
+    .ps-preview-meta {
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ps-warn-pill {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .ps-paper-viewport {
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 4px 0 14px;
+      flex: 1;
+    }
+    .ps-paper-scaler {
+      transform-origin: top center;
+    }
+    .ps-paper {
+      background: #fff;
+      color: #000;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* Official Printed Document Styles (shared by preview & #printRoot) */
+    .ps-doc {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Mangal", sans-serif;
+      color: #0f172a;
+      background: #fff;
+      width: 100%;
+    }
+    .ps-doc-title {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.55em;
+      margin-bottom: 2px;
+      color: #000;
+    }
+    .ps-doc-sub {
+      text-align: center;
+      font-size: 1.05em;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .ps-doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 3px 14px;
+      border: 1px solid #64748b;
+      background: #f8fafc;
+      padding: 4px 7px;
+      margin-bottom: 6px;
+      font-size: 0.98em;
+    }
+    .ps-doc table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #000;
+      font-size: 1em;
+    }
+    .ps-doc table.fit-fixed {
+      table-layout: fixed;
+    }
+    .ps-doc th, .ps-doc td {
+      border: 0.75px solid #334155;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1.18;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .ps-doc thead { display: table-header-group; }
+    .ps-doc tr { break-inside: avoid; page-break-inside: avoid; }
+    .ps-doc thead th { background: #e2e8f0; font-weight: 700; color: #000; }
+    .ps-doc td.left-cell { text-align: left; }
+    .ps-doc td.date-cell > div:first-child { white-space: nowrap; }
+    .ps-doc td.num-cell { white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+    .ps-doc .p-spent { color: #9f1239; }
+    .ps-doc .p-bal { color: #065f46; font-weight: 600; }
+    .ps-doc .p-neg { color: #be123c; font-weight: 700; }
+    .ps-doc .p-tot { background: #f1f5f9; font-weight: 800; }
+    .ps-sign-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 22px;
+      padding-top: 6px;
+      font-size: 1.05em;
+      font-weight: 600;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .ps-sign-box {
+      border-top: 1px solid #334155;
+      padding-top: 4px;
+      min-width: 140px;
+      text-align: center;
+    }
+
+    #printRoot { display: none; }
+
     @media print {
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body > *:not(#printRoot) { display: none !important; }
+      #printRoot {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
       .no-print { display: none !important; }
-      body { background: #fff; padding: 0; }
-      .card { border: none; box-shadow: none; }
     }
   </style>
 </head>
@@ -831,6 +1118,165 @@
     </div>
   </div>
 
+  <!-- Dedicated Print Output Container (shown only during @media print) -->
+  <div id="printRoot"></div>
+
+  <!-- A4 Print Setup & Live Preview Modal -->
+  <div id="printSetupModal" class="hidden no-print" onclick="handlePrintSetupBackdrop(event)">
+    <div class="ps-dialog">
+      <div class="ps-head">
+        <div>
+          <h3>🖨 प्रिंट व्यू एवं A4 पेज सेटअप (कॉलम व साइज़ कंट्रोल)</h3>
+          <div class="ps-head-sub">पेपर साइज़, ओरिएंटेशन, मार्जिन, फ़ॉन्ट, कॉलम चौड़ाई और कौन से कॉलम प्रिंट हों — लाइव प्रीव्यू के साथ सेट करें।</div>
+        </div>
+        <div class="ps-head-actions">
+          <button type="button" class="btn btn-slate btn-sm" onclick="applyAutoA4Fit()">⚡ ऑटो A4 फ़िट</button>
+          <button type="button" class="btn btn-emerald btn-sm" onclick="executeConfiguredPrint()">🖨 प्रिंट / PDF सेव</button>
+          <button type="button" class="qcalc-close" onclick="closePrintSetup()" aria-label="बंद करें">✕</button>
+        </div>
+      </div>
+
+      <div class="ps-body">
+        <!-- Left Controls Panel -->
+        <div class="ps-controls">
+          <div class="ps-group">
+            <div class="ps-group-title">1. क्या प्रिंट करें (Print View)</div>
+            <select id="psTarget" class="ps-select" onchange="onPrintSetupChange()">
+              <option value="register">पूरा रजिस्टर (तालिका — Tab 2)</option>
+              <option value="stock">खाद्यान्न स्टॉक सारांश (Tab 3)</option>
+              <option value="monthly">मासिक आवश्यकता एवं कमी (Tab 5)</option>
+            </select>
+          </div>
+
+          <div class="ps-group">
+            <div class="ps-group-title">2. पेज सेटअप (Page Setup)</div>
+            <div class="ps-grid-2">
+              <div>
+                <label class="field-label">पेज साइज़</label>
+                <select id="psPaperSize" class="ps-select" onchange="onPrintSetupChange()">
+                  <option value="A4">A4 (210×297)</option>
+                  <option value="A3">A3 (297×420)</option>
+                  <option value="Legal">Legal (216×356)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">ओरिएंटेशन</label>
+                <select id="psOrientation" class="ps-select" onchange="onPrintSetupChange()">
+                  <option value="landscape">Landscape</option>
+                  <option value="portrait">Portrait</option>
+                </select>
+              </div>
+            </div>
+            <div class="ps-grid-2">
+              <div>
+                <label class="field-label">मार्जिन (Margins)</label>
+                <select id="psMargin" class="ps-select" onchange="onPrintSetupChange()">
+                  <option value="4">कम (4 mm)</option>
+                  <option value="8">सामान्य (8 mm)</option>
+                  <option value="12">अधिक (12 mm)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">सेल पैडिंग (Padding)</label>
+                <select id="psCellPad" class="ps-select" onchange="onPrintSetupChange()">
+                  <option value="1">अति छोटा (1 px)</option>
+                  <option value="2">कॉम्पैक्ट (2 px)</option>
+                  <option value="3">सामान्य (3 px)</option>
+                  <option value="5">खुला (5 px)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="ps-group">
+            <div class="ps-group-title">3. साइज़ व कॉलम चौड़ाई (Size &amp; Width)</div>
+            <div>
+              <label class="field-label">फ़ॉन्ट साइज़ (Text Size)</label>
+              <div class="ps-range-row">
+                <input type="range" id="psFontSize" min="4.5" max="12" step="0.5" value="6.5" oninput="onPrintSetupChange()" />
+                <span class="ps-range-val" id="psFontSizeVal">6.5pt</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label">पहला कॉलम चौड़ाई (दिनांक / सामग्री)</label>
+              <div class="ps-range-row">
+                <input type="range" id="psDateWidth" min="14" max="42" step="1" value="20" oninput="onPrintSetupChange()" />
+                <span class="ps-range-val" id="psDateWidthVal">20mm</span>
+              </div>
+            </div>
+            <label class="ps-check">
+              <input type="checkbox" id="psFitWidth" checked onchange="onPrintSetupChange()" />
+              <span>सभी कॉलम 1 पेज चौड़ाई में फ़िट करें (Fit to A4 Width)</span>
+            </label>
+          </div>
+
+          <div class="ps-group" id="psRegisterColsGroup">
+            <div class="ps-group-title">
+              <span>4. रजिस्टर कॉलम चुनें</span>
+              <span id="psColCountBadge" style="font-size:11px; color:#4338ca;">41 कॉलम</span>
+            </div>
+
+            <div class="ps-preset-row">
+              <button type="button" class="ps-chip-btn" onclick="applyPrintColPreset('all')">सभी (17)</button>
+              <button type="button" class="ps-chip-btn" onclick="applyPrintColPreset('active')">केवल सक्रिय</button>
+              <button type="button" class="ps-chip-btn" onclick="applyPrintColPreset('part1')">भाग 1 (1–9)</button>
+              <button type="button" class="ps-chip-btn" onclick="applyPrintColPreset('part2')">भाग 2 (10–17)</button>
+              <button type="button" class="ps-chip-btn" onclick="applyPrintColPreset('none')">सब हटाएँ</button>
+            </div>
+
+            <div>
+              <label class="field-label">खाद्यान्न कॉलम मोड</label>
+              <select id="psItemMode" class="ps-select" onchange="onPrintSetupChange()">
+                <option value="both">खर्च + अवशेष (दोनों कॉलम)</option>
+                <option value="spent">केवल खर्च कॉलम</option>
+                <option value="balance">केवल अवशेष कॉलम</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label">उपस्थिति कॉलम (Attendance)</label>
+              <div class="ps-checks" id="psAttChecks"></div>
+            </div>
+
+            <div>
+              <label class="field-label">खाद्यान्न सामग्री कॉलम (17 Items)</label>
+              <div class="ps-checks" id="psItemChecks"></div>
+            </div>
+          </div>
+
+          <div class="ps-group">
+            <div class="ps-group-title">5. हेडर व फ़ुटर विकल्प</div>
+            <div class="ps-checks single-col">
+              <label class="ps-check"><input type="checkbox" id="psShowMeta" checked onchange="onPrintSetupChange()" /><span>केन्द्र विवरण हेडर बॉक्स दिखाएँ</span></label>
+              <label class="ps-check" id="psShowRecipeWrap"><input type="checkbox" id="psShowRecipe" checked onchange="onPrintSetupChange()" /><span>दिनांक के नीचे दिन / मेनू दिखाएँ</span></label>
+              <label class="ps-check" id="psShowStockRowsWrap"><input type="checkbox" id="psShowStockRows" checked onchange="onPrintSetupChange()" /><span>पूर्व अवशेष / प्राप्त / कुल योग पंक्तियाँ दिखाएँ</span></label>
+              <label class="ps-check"><input type="checkbox" id="psShowTotalRow" checked onchange="onPrintSetupChange()" /><span>नीचे 'कुल योग' पंक्ति दिखाएँ</span></label>
+              <label class="ps-check"><input type="checkbox" id="psShowSignature" checked onchange="onPrintSetupChange()" /><span>हस्ताक्षर लाइन (कार्यकर्ता / पर्यवेक्षिका) जोड़ें</span></label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-slate btn-sm" style="flex:1;" onclick="resetPrintSetupDefaults()">↺ डिफ़ॉल्ट रीसेट</button>
+            <button type="button" class="btn btn-emerald btn-sm" style="flex:1;" onclick="executeConfiguredPrint()">🖨 प्रिंट / PDF</button>
+          </div>
+        </div>
+
+        <!-- Right Live A4 Preview Pane -->
+        <div class="ps-preview-pane">
+          <div class="ps-preview-meta">
+            <span id="psPreviewSummary">A4 Landscape (297 × 210 mm) • मार्जिन: 4mm • फ़ॉन्ट: 6.5pt</span>
+            <span id="psPreviewWarn" class="ps-warn-pill hidden"></span>
+          </div>
+          <div class="ps-paper-viewport" id="psPaperViewport">
+            <div class="ps-paper-scaler" id="psPaperScaler">
+              <div class="ps-paper" id="psPreviewPaper"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Header -->
   <header>
     <div class="container">
@@ -838,7 +1284,7 @@
         <div class="brand">
           <div class="brand-badge">ICDS</div>
           <div>
-            <div class="brand-sub">समेकित बाल विकास सेवा परियोजना (100% Offline • v1.4.0)</div>
+            <div class="brand-sub">समेकित बाल विकास सेवा परियोजना (100% Offline • v1.5.0)</div>
             <h1>आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी</h1>
             <div class="brand-meta" id="headerSubtitle">केन्द्र: नया केन्द्र (विवरण दर्ज करें) • माह: -</div>
           </div>
@@ -848,7 +1294,7 @@
           <button type="button" onclick="openQuickCalc()" class="btn btn-indigo">🧮 कैलकुलेटर</button>
           <button onclick="exportToExcel()" class="btn btn-emerald">⬇ Excel डाउनलोड (.xls)</button>
           <button onclick="exportToCSV()" class="btn btn-glass">CSV शीट</button>
-          <button onclick="window.print()" class="btn btn-glass">प्रिंट</button>
+          <button type="button" onclick="openPrintSetup()" class="btn btn-glass">🖨 प्रिंट (A4)</button>
         </div>
       </div>
     </div>
@@ -988,7 +1434,10 @@
             <div class="card-title">समेकित बाल विकास आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी</div>
             <div class="card-desc">प्रत्येक सामग्री के नीचे <span class="text-rose" style="font-weight:700;">खर्च</span> एवं <span class="text-emerald" style="font-weight:700;">अवशेष</span> (किग्रा में) दर्शाया गया है।</div>
           </div>
-          <button onclick="exportToExcel()" class="btn btn-emerald no-print">⬇ Excel (.xls) डाउनलोड करें</button>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+            <button type="button" onclick="openPrintSetup('register')" class="btn btn-indigo">🖨 A4 प्रिंट सेटअप</button>
+            <button onclick="exportToExcel()" class="btn btn-emerald">⬇ Excel (.xls) डाउनलोड करें</button>
+          </div>
         </div>
 
         <div class="reg-meta-bar">
@@ -1016,7 +1465,10 @@
             <div class="card-title">मासिक खाद्यान्न स्टॉक प्रविष्टि (पूर्व अवशेष एवं प्राप्त सामग्री)</div>
             <div class="card-desc">यहाँ भरी गई मात्रा से <strong>कुल योग (पूर्व अवशेष + प्राप्त)</strong> बनता है, जिसमें से दैनिक खर्च घटता है।</div>
           </div>
-          <button onclick="saveStockSettings()" class="btn btn-emerald">स्टॉक सुरक्षित करें</button>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+            <button type="button" onclick="openPrintSetup('stock')" class="btn btn-indigo-soft">🖨 A4 प्रिंट</button>
+            <button onclick="saveStockSettings()" class="btn btn-emerald">स्टॉक सुरक्षित करें</button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -1230,6 +1682,7 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
             <button type="button" onclick="loadRegisteredIntoMonthly()" class="btn btn-slate btn-sm">नामांकित संख्या लाएँ</button>
+            <button type="button" onclick="openPrintSetup('monthly')" class="btn btn-indigo-soft btn-sm">🖨 A4 प्रिंट</button>
             <button type="button" onclick="exportMonthlyCSV()" class="btn btn-emerald btn-sm">⬇ मासिक CSV</button>
           </div>
         </div>
@@ -1343,6 +1796,21 @@
       { key: 'kishori', label: 'किशोरी' }
     ];
 
+    const PAPER_SIZES_MM = {
+      A4: { w: 210, h: 297 },
+      A3: { w: 297, h: 420 },
+      Legal: { w: 216, h: 356 }
+    };
+
+    const PRINT_ATT_DEFS = [
+      { key: 'women', label: 'महिलाएँ', short: 'महिला' },
+      { key: 'u3Red', label: '<3 अति कुपो.', short: 'अति कुपो.' },
+      { key: 'u3Other', label: '<3 अन्य', short: 'अन्य' },
+      { key: 'c3to6', label: '3–6 वर्ष', short: '3–6 वर्ष' },
+      { key: 'kishori', label: 'किशोरी', short: 'किशोरी' },
+      { key: 'total', label: 'कुल योग', short: 'कुल योग' }
+    ];
+
     function getEmptyRationRates() {
       const rates = {};
       ITEMS_CONFIG.forEach(item => {
@@ -1375,6 +1843,9 @@
       delete state.billBudget;
       if (typeof state.monthlyDays !== 'number' || state.monthlyDays < 1) {
         state.monthlyDays = Number(state.center?.fedDays) > 0 ? Number(state.center.fedDays) : 25;
+      }
+      if (typeof ensurePrintSettings === 'function') {
+        ensurePrintSettings(state);
       }
       return state;
     }
@@ -2600,7 +3071,701 @@
       }
     }
 
+    // ===== A4 PRINT VIEW, PAGE SETUP & COLUMN CONTROLS =====
+    function escHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getDefaultPrintSettings() {
+      const itemCols = {};
+      ITEMS_CONFIG.forEach(item => { itemCols[item.id] = true; });
+      return {
+        target: 'register',
+        paperSize: 'A4',
+        orientation: 'landscape',
+        marginMm: 4,
+        fontSizePt: 6.5,
+        cellPadPx: 2,
+        dateColWidthMm: 20,
+        itemMode: 'both',
+        fitWidth: true,
+        showMeta: true,
+        showRecipe: true,
+        showStockRows: true,
+        showTotalRow: true,
+        showSignature: true,
+        attCols: {
+          women: true,
+          u3Red: true,
+          u3Other: true,
+          c3to6: true,
+          kishori: true,
+          total: true
+        },
+        itemCols
+      };
+    }
+
+    function ensurePrintSettings(state) {
+      const def = getDefaultPrintSettings();
+      const ps = (state.printSettings && typeof state.printSettings === 'object') ? state.printSettings : {};
+      const merged = Object.assign({}, def, ps);
+      merged.target = ['register', 'stock', 'monthly'].includes(merged.target) ? merged.target : 'register';
+      merged.paperSize = PAPER_SIZES_MM[merged.paperSize] ? merged.paperSize : 'A4';
+      merged.orientation = merged.orientation === 'portrait' ? 'portrait' : 'landscape';
+      merged.marginMm = Math.max(0, Math.min(20, Number(merged.marginMm) || 4));
+      merged.fontSizePt = Math.max(4.5, Math.min(12, Number(merged.fontSizePt) || 6.5));
+      merged.cellPadPx = Math.max(1, Math.min(6, Number(merged.cellPadPx) || 2));
+      merged.dateColWidthMm = Math.max(14, Math.min(42, Number(merged.dateColWidthMm) || 18));
+      merged.itemMode = ['both', 'spent', 'balance'].includes(merged.itemMode) ? merged.itemMode : 'both';
+      merged.fitWidth = merged.fitWidth !== false;
+      merged.showMeta = merged.showMeta !== false;
+      merged.showRecipe = merged.showRecipe !== false;
+      merged.showStockRows = merged.showStockRows !== false;
+      merged.showTotalRow = merged.showTotalRow !== false;
+      merged.showSignature = merged.showSignature !== false;
+      merged.attCols = Object.assign({}, def.attCols, (ps.attCols && typeof ps.attCols === 'object') ? ps.attCols : {});
+      const ic = {};
+      ITEMS_CONFIG.forEach(item => {
+        ic[item.id] = ps.itemCols && typeof ps.itemCols[item.id] === 'boolean' ? ps.itemCols[item.id] : true;
+      });
+      merged.itemCols = ic;
+      state.printSettings = merged;
+      return merged;
+    }
+
+    function getPageDimsMm(ps) {
+      const base = PAPER_SIZES_MM[ps.paperSize] || PAPER_SIZES_MM.A4;
+      return ps.orientation === 'portrait'
+        ? { w: base.w, h: base.h }
+        : { w: base.h, h: base.w };
+    }
+
+    function countRegisterPrintCols(ps) {
+      const attCount = PRINT_ATT_DEFS.filter(d => ps.attCols[d.key]).length;
+      const itemCount = ITEMS_CONFIG.filter(i => ps.itemCols[i.id]).length;
+      const subPerItem = ps.itemMode === 'both' ? 2 : 1;
+      return {
+        attCount,
+        itemCount,
+        subPerItem,
+        totalCols: 1 + attCount + itemCount * subPerItem
+      };
+    }
+
+    function renderPrintCheckboxes() {
+      const ps = ensurePrintSettings(appState);
+      const attWrap = document.getElementById('psAttChecks');
+      const itemWrap = document.getElementById('psItemChecks');
+      if (attWrap) {
+        attWrap.innerHTML = PRINT_ATT_DEFS.map(d => `
+          <label class="ps-check">
+            <input type="checkbox" id="ps_att_${d.key}" ${ps.attCols[d.key] ? 'checked' : ''} onchange="onPrintSetupChange()" />
+            <span>${d.label}</span>
+          </label>
+        `).join('');
+      }
+      if (itemWrap) {
+        itemWrap.innerHTML = ITEMS_CONFIG.map((item, idx) => `
+          <label class="ps-check">
+            <input type="checkbox" id="ps_item_${item.id}" ${ps.itemCols[item.id] ? 'checked' : ''} onchange="onPrintSetupChange()" />
+            <span>${idx + 1}. ${item.name}</span>
+          </label>
+        `).join('');
+      }
+    }
+
+    function syncControlsFromPrintSettings() {
+      const ps = ensurePrintSettings(appState);
+      document.getElementById('psTarget').value = ps.target;
+      document.getElementById('psPaperSize').value = ps.paperSize;
+      document.getElementById('psOrientation').value = ps.orientation;
+      document.getElementById('psMargin').value = String(ps.marginMm);
+      document.getElementById('psCellPad').value = String(ps.cellPadPx);
+      document.getElementById('psFontSize').value = String(ps.fontSizePt);
+      document.getElementById('psDateWidth').value = String(ps.dateColWidthMm);
+      document.getElementById('psFitWidth').checked = ps.fitWidth;
+      document.getElementById('psItemMode').value = ps.itemMode;
+      document.getElementById('psShowMeta').checked = ps.showMeta;
+      document.getElementById('psShowRecipe').checked = ps.showRecipe;
+      document.getElementById('psShowStockRows').checked = ps.showStockRows;
+      document.getElementById('psShowTotalRow').checked = ps.showTotalRow;
+      document.getElementById('psShowSignature').checked = ps.showSignature;
+      renderPrintCheckboxes();
+      updatePrintControlsVisibility(ps);
+    }
+
+    function updatePrintControlsVisibility(ps) {
+      const isReg = ps.target === 'register';
+      document.getElementById('psRegisterColsGroup')?.classList.toggle('hidden', !isReg);
+      document.getElementById('psShowRecipeWrap')?.classList.toggle('hidden', !isReg);
+      document.getElementById('psShowStockRowsWrap')?.classList.toggle('hidden', !isReg);
+      const fsVal = document.getElementById('psFontSizeVal');
+      const dwVal = document.getElementById('psDateWidthVal');
+      if (fsVal) fsVal.textContent = `${ps.fontSizePt}pt`;
+      if (dwVal) dwVal.textContent = `${ps.dateColWidthMm}mm`;
+      const counts = countRegisterPrintCols(ps);
+      const badge = document.getElementById('psColCountBadge');
+      if (badge) badge.textContent = `${counts.totalCols} कॉलम`;
+    }
+
+    function readPrintSettingsFromControls() {
+      const ps = ensurePrintSettings(appState);
+      ps.target = document.getElementById('psTarget').value;
+      ps.paperSize = document.getElementById('psPaperSize').value;
+      ps.orientation = document.getElementById('psOrientation').value;
+      ps.marginMm = Number(document.getElementById('psMargin').value) || 4;
+      ps.cellPadPx = Number(document.getElementById('psCellPad').value) || 2;
+      ps.fontSizePt = Number(document.getElementById('psFontSize').value) || 6.5;
+      ps.dateColWidthMm = Number(document.getElementById('psDateWidth').value) || 18;
+      ps.fitWidth = document.getElementById('psFitWidth').checked;
+      ps.itemMode = document.getElementById('psItemMode').value;
+      ps.showMeta = document.getElementById('psShowMeta').checked;
+      ps.showRecipe = document.getElementById('psShowRecipe').checked;
+      ps.showStockRows = document.getElementById('psShowStockRows').checked;
+      ps.showTotalRow = document.getElementById('psShowTotalRow').checked;
+      ps.showSignature = document.getElementById('psShowSignature').checked;
+      PRINT_ATT_DEFS.forEach(d => {
+        const el = document.getElementById(`ps_att_${d.key}`);
+        if (el) ps.attCols[d.key] = el.checked;
+      });
+      ITEMS_CONFIG.forEach(item => {
+        const el = document.getElementById(`ps_item_${item.id}`);
+        if (el) ps.itemCols[item.id] = el.checked;
+      });
+      return ps;
+    }
+
+    function buildPrintMetaBarHtml(extraLabel) {
+      const c = appState.center || {};
+      const centerText = c.name ? `${c.name}${c.code ? ' (कोड: ' + c.code + ')' : ''}` : '-';
+      const projDist = (c.project || c.district) ? `${c.project || '-'} / ${c.district || '-'}` : '-';
+      return `
+        <div class="ps-doc-meta">
+          <div><strong>केन्द्र:</strong> ${escHtml(centerText)}</div>
+          <div><strong>परियोजना / जिला:</strong> ${escHtml(projDist)}</div>
+          <div><strong>माह / वर्ष:</strong> ${escHtml(c.monthYear || '-')}</div>
+          <div><strong>कार्यकारी / खिलाया दिन:</strong> ${Number(c.workingDays) || 0} / ${Number(c.fedDays) || 0} दिन</div>
+          ${c.bankDate ? `<div><strong>बैंक निकासी:</strong> ${escHtml(c.bankDate)}</div>` : ''}
+          ${c.purchaseDate ? `<div><strong>क्रय तिथि:</strong> ${escHtml(c.purchaseDate)}</div>` : ''}
+          ${c.thrDate ? `<div><strong>T.H.R तिथि:</strong> ${escHtml(c.thrDate)}</div>` : ''}
+          ${extraLabel ? `<div>${extraLabel}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function buildPrintSignatureHtml() {
+      return `
+        <div class="ps-sign-row">
+          <div class="ps-sign-box">आँगनवाड़ी कार्यकर्ता के हस्ताक्षर</div>
+          <div class="ps-sign-box">पर्यवेक्षिका / CDPO के हस्ताक्षर</div>
+          <div class="ps-sign-box">दिनांक एवं मुहर</div>
+        </div>
+      `;
+    }
+
+    function buildRegisterPrintTableHtml(ps) {
+      const selectedAtt = PRINT_ATT_DEFS.filter(d => ps.attCols[d.key]);
+      const selectedItems = ITEMS_CONFIG.filter(item => ps.itemCols[item.id]);
+      const subPerItem = ps.itemMode === 'both' ? 2 : 1;
+      const totalCols = 1 + selectedAtt.length + selectedItems.length * subPerItem;
+
+      const u3Count = (ps.attCols.u3Red ? 1 : 0) + (ps.attCols.u3Other ? 1 : 0);
+      const showStock = Boolean(ps.showStockRows && selectedItems.length > 0);
+      const hasAttRow = selectedAtt.length > 0;
+      const hasRow2 = hasAttRow || showStock;
+      const hasRow5 = u3Count > 0 || selectedItems.length > 0;
+      const totalHdrRows = 1 + (hasRow2 ? 1 : 0) + (showStock ? 2 : 0) + (hasRow5 ? 1 : 0);
+      const itemHdrRowSpan = showStock ? 1 : (totalHdrRows - (hasRow5 ? 1 : 0));
+      const attSingleRowSpan = totalHdrRows - 1;
+      const u3GroupRowSpan = totalHdrRows - 2;
+      const padStyle = `padding:${ps.cellPadPx}px ${ps.cellPadPx > 2 ? 2 : 0}px;`;
+
+      let colgroup = '';
+      if (ps.fitWidth) {
+        const dims = getPageDimsMm(ps);
+        const usableW = Math.max(80, dims.w - ps.marginMm * 2);
+        const dateW = Math.min(ps.dateColWidthMm, usableW * 0.28);
+        const restW = Math.max(20, usableW - dateW);
+        const unitWeightSum = selectedAtt.length * 0.68 + selectedItems.length * subPerItem * 1.05;
+        const attPct = unitWeightSum > 0 ? ((restW * 0.68 / unitWeightSum) / usableW * 100) : 0;
+        const itemPct = unitWeightSum > 0 ? ((restW * 1.05 / unitWeightSum) / usableW * 100) : 0;
+        colgroup = `<colgroup><col style="width:${(dateW / usableW * 100).toFixed(2)}%;">`;
+        selectedAtt.forEach(() => { colgroup += `<col style="width:${attPct.toFixed(2)}%;">`; });
+        selectedItems.forEach(() => {
+          for (let k = 0; k < subPerItem; k++) {
+            colgroup += `<col style="width:${itemPct.toFixed(2)}%;">`;
+          }
+        });
+        colgroup += `</colgroup>`;
+      }
+
+      let r1 = `<tr><th rowspan="${totalHdrRows}" style="${padStyle}">दिनांक${ps.showRecipe ? ' / दिन' : ''}</th>`;
+      if (hasAttRow) {
+        r1 += `<th colspan="${selectedAtt.length}" style="background:#ffedd5; ${padStyle}">लाभान्वितों की उपस्थिति</th>`;
+      }
+      selectedItems.forEach(item => {
+        r1 += `<th colspan="${subPerItem}" rowspan="${itemHdrRowSpan}" style="background:#fef3c7; ${padStyle}">${escHtml(item.name)}</th>`;
+      });
+      r1 += `</tr>`;
+
+      let r2 = '';
+      if (hasRow2) {
+        r2 = '<tr>';
+        if (ps.attCols.women) r2 += `<th rowspan="${attSingleRowSpan}" style="${padStyle}">महिलाएँ</th>`;
+        if (u3Count > 0) {
+          r2 += `<th colspan="${u3Count}" rowspan="${u3GroupRowSpan}" style="${padStyle}">बच्चे &lt;3 वर्ष</th>`;
+        }
+        if (ps.attCols.c3to6) r2 += `<th rowspan="${attSingleRowSpan}" style="${padStyle}">3–6 वर्ष</th>`;
+        if (ps.attCols.kishori) r2 += `<th rowspan="${attSingleRowSpan}" style="${padStyle}">किशोरी</th>`;
+        if (ps.attCols.total) r2 += `<th rowspan="${attSingleRowSpan}" style="background:#cbd5e1; ${padStyle}">कुल योग</th>`;
+        if (showStock) {
+          selectedItems.forEach(item => {
+            const op = Number(appState.stock[item.id]?.opening) || 0;
+            r2 += `<th colspan="${subPerItem}" style="background:#fff; font-weight:400; font-size:0.86em; ${padStyle}">पूर्व: <strong>${fmtQty(op, item.decimals)}</strong></th>`;
+          });
+        }
+        r2 += '</tr>';
+      }
+
+      let r3 = '';
+      let r4 = '';
+      if (showStock) {
+        r3 = '<tr>';
+        selectedItems.forEach(item => {
+          const rc = Number(appState.stock[item.id]?.received) || 0;
+          r3 += `<th colspan="${subPerItem}" style="background:#fff; font-weight:400; font-size:0.86em; ${padStyle}">प्राप्त: <strong>${fmtQty(rc, item.decimals)}</strong></th>`;
+        });
+        r3 += '</tr>';
+
+        r4 = '<tr>';
+        selectedItems.forEach(item => {
+          const st = appState.stock[item.id] || { opening: 0, received: 0 };
+          const tot = (Number(st.opening) || 0) + (Number(st.received) || 0);
+          r4 += `<th colspan="${subPerItem}" style="background:#fef3c7; font-size:0.86em; ${padStyle}">योग: ${fmtQty(tot, item.decimals)}</th>`;
+        });
+        r4 += '</tr>';
+      }
+
+      let r5 = '';
+      if (hasRow5) {
+        r5 = '<tr>';
+        if (ps.attCols.u3Red) r5 += `<th style="background:#ffe4e6; font-size:0.88em; ${padStyle}">अति कुपो.</th>`;
+        if (ps.attCols.u3Other) r5 += `<th style="background:#fef3c7; font-size:0.88em; ${padStyle}">अन्य</th>`;
+        selectedItems.forEach(() => {
+          if (ps.itemMode === 'both' || ps.itemMode === 'spent') {
+            r5 += `<th style="background:#ffe4e6; font-size:0.86em; ${padStyle}">खर्च</th>`;
+          }
+          if (ps.itemMode === 'both' || ps.itemMode === 'balance') {
+            r5 += `<th style="background:#d1fae5; font-size:0.86em; ${padStyle}">अवशेष</th>`;
+          }
+        });
+        r5 += '</tr>';
+      }
+
+      const runningBal = {};
+      const totalSpentCol = {};
+      ITEMS_CONFIG.forEach(item => {
+        const st = appState.stock[item.id] || { opening: 0, received: 0 };
+        runningBal[item.id] = (Number(st.opening) || 0) + (Number(st.received) || 0);
+        totalSpentCol[item.id] = 0;
+      });
+      const attSums = { women: 0, u3Red: 0, u3Other: 0, c3to6: 0, kishori: 0, total: 0 };
+      let bodyRows = '';
+
+      if (appState.entries.length === 0) {
+        bodyRows = `<tr><td colspan="${totalCols}" style="padding:16px; color:#64748b;">कोई दैनिक प्रविष्टि दर्ज नहीं है।</td></tr>`;
+      } else {
+        appState.entries.forEach(entry => {
+          const a = entry.att || {};
+          const rowAttTotal = (a.women || 0) + (a.u3Red || 0) + (a.u3Other || 0) + (a.c3to6 || 0) + (a.kishori || 0);
+          attSums.women += a.women || 0;
+          attSums.u3Red += a.u3Red || 0;
+          attSums.u3Other += a.u3Other || 0;
+          attSums.c3to6 += a.c3to6 || 0;
+          attSums.kishori += a.kishori || 0;
+          attSums.total += rowAttTotal;
+
+          const parts = (entry.date || '').split('-');
+          const formattedDate = parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : (entry.date || '');
+          const metaSub = ps.showRecipe
+            ? `<div style="font-size:0.84em; color:#475569; font-weight:400;">${escHtml(entry.day || '')}${entry.recipe ? ' • ' + escHtml(entry.recipe) : ''}</div>`
+            : '';
+
+          let tr = `<tr><td class="left-cell date-cell" style="font-weight:700; ${padStyle}"><div>${escHtml(formattedDate)}</div>${metaSub}</td>`;
+          selectedAtt.forEach(d => {
+            const v = d.key === 'total' ? rowAttTotal : (a[d.key] || 0);
+            const isTot = d.key === 'total';
+            tr += `<td class="num-cell" style="${isTot ? 'background:#f1f5f9; font-weight:700;' : ''} ${padStyle}">${v || '-'}</td>`;
+          });
+          selectedItems.forEach(item => {
+            const sp = Number(entry.spent?.[item.id]) || 0;
+            runningBal[item.id] -= sp;
+            totalSpentCol[item.id] += sp;
+            if (ps.itemMode === 'both' || ps.itemMode === 'spent') {
+              tr += `<td class="p-spent num-cell" style="${padStyle}">${sp > 0 ? fmtQty(sp, item.decimals) : '-'}</td>`;
+            }
+            if (ps.itemMode === 'both' || ps.itemMode === 'balance') {
+              const cls = runningBal[item.id] < 0 ? 'p-neg' : 'p-bal';
+              tr += `<td class="${cls} num-cell" style="background:#f0fdf4; ${padStyle}">${fmtQty(runningBal[item.id], item.decimals)}</td>`;
+            }
+          });
+          tr += '</tr>';
+          bodyRows += tr;
+        });
+      }
+
+      let tfoot = '';
+      if (ps.showTotalRow) {
+        tfoot = `<tfoot><tr class="p-tot"><td style="${padStyle}">कुल योग</td>`;
+        selectedAtt.forEach(d => {
+          tfoot += `<td class="num-cell" style="${padStyle}">${attSums[d.key]}</td>`;
+        });
+        selectedItems.forEach(item => {
+          if (ps.itemMode === 'both' || ps.itemMode === 'spent') {
+            tfoot += `<td class="p-spent num-cell" style="${padStyle}">${fmtQty(totalSpentCol[item.id], item.decimals)}</td>`;
+          }
+          if (ps.itemMode === 'both' || ps.itemMode === 'balance') {
+            tfoot += `<td class="p-bal num-cell" style="background:#d1fae5; ${padStyle}">${fmtQty(runningBal[item.id], item.decimals)}</td>`;
+          }
+        });
+        tfoot += '</tr></tfoot>';
+      }
+
+      return `<table class="${ps.fitWidth ? 'fit-fixed' : ''}">${colgroup}<thead>${r1}${r2}${r3}${r4}${r5}</thead><tbody>${bodyRows}</tbody>${tfoot}</table>`;
+    }
+
+    function buildStockPrintTableHtml(ps) {
+      const summary = getStockSummary();
+      const padStyle = `padding:${ps.cellPadPx + 1}px ${ps.cellPadPx + 2}px;`;
+      const dims = getPageDimsMm(ps);
+      const usableW = Math.max(80, dims.w - ps.marginMm * 2);
+      const nameW = Math.min(Math.max(ps.dateColWidthMm, 26), usableW * 0.35);
+      const namePct = (nameW / usableW * 100).toFixed(2);
+      const colgroup = ps.fitWidth
+        ? `<colgroup><col style="width:6%;"><col style="width:${namePct}%;"><col><col><col><col><col></colgroup>`
+        : '';
+
+      let rows = '';
+      ITEMS_CONFIG.forEach((item, idx) => {
+        const s = summary[item.id];
+        rows += `
+          <tr>
+            <td style="${padStyle}">${idx + 1}</td>
+            <td class="left-cell" style="font-weight:700; ${padStyle}">${escHtml(item.name)} (${escHtml(item.unit)})</td>
+            <td style="${padStyle}">${fmtQty(s.opening, item.decimals)}</td>
+            <td style="${padStyle}">${fmtQty(s.received, item.decimals)}</td>
+            <td style="background:#fef3c7; font-weight:700; ${padStyle}">${fmtQty(s.total, item.decimals)}</td>
+            <td class="p-spent" style="font-weight:700; ${padStyle}">${fmtQty(s.spent, item.decimals)}</td>
+            <td class="p-bal" style="background:#d1fae5; ${padStyle}">${fmtQty(s.balance, item.decimals)}</td>
+          </tr>
+        `;
+      });
+
+      return `
+        <table class="${ps.fitWidth ? 'fit-fixed' : ''}">${colgroup}
+          <thead>
+            <tr>
+              <th style="${padStyle}">क्र.</th>
+              <th style="${padStyle}">खाद्यान्न सामग्री</th>
+              <th style="${padStyle}">पूर्व अवशेष</th>
+              <th style="${padStyle}">प्राप्त</th>
+              <th style="background:#fef3c7; ${padStyle}">कुल योग</th>
+              <th style="background:#ffe4e6; ${padStyle}">कुल खर्च</th>
+              <th style="background:#d1fae5; ${padStyle}">वर्तमान शेष</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function buildMonthlyPrintTableHtml(ps) {
+      const data = computeMonthlyRows();
+      const padStyle = `padding:${ps.cellPadPx + 1}px ${ps.cellPadPx + 2}px;`;
+      const dims = getPageDimsMm(ps);
+      const usableW = Math.max(80, dims.w - ps.marginMm * 2);
+      const nameW = Math.min(Math.max(ps.dateColWidthMm, 26), usableW * 0.35);
+      const namePct = (nameW / usableW * 100).toFixed(2);
+      const colgroup = ps.fitWidth
+        ? `<colgroup><col style="width:6%;"><col style="width:${namePct}%;"><col><col><col><col></colgroup>`
+        : '';
+
+      let rows = '';
+      data.rows.forEach((r, idx) => {
+        const statusText = r.shortage > 0
+          ? `<span class="p-neg">कमी: ${fmtQty(r.shortage, r.item.decimals)} ${escHtml(r.item.unit)}</span>`
+          : (r.monthly > 0 ? `<span class="p-bal">पर्याप्त (+${fmtQty(r.diff, r.item.decimals)})</span>` : '-');
+        rows += `
+          <tr>
+            <td style="${padStyle}">${idx + 1}</td>
+            <td class="left-cell" style="font-weight:700; ${padStyle}">${escHtml(r.item.name)} (${escHtml(r.item.unit)})</td>
+            <td style="${padStyle}">${fmtQty(r.daily, r.item.decimals)}</td>
+            <td style="background:#fef3c7; font-weight:700; ${padStyle}">${fmtQty(r.monthly, r.item.decimals)}</td>
+            <td style="${padStyle}">${fmtQty(r.balance, r.item.decimals)}</td>
+            <td style="${padStyle}">${statusText}</td>
+          </tr>
+        `;
+      });
+
+      return `
+        <table class="${ps.fitWidth ? 'fit-fixed' : ''}">${colgroup}
+          <thead>
+            <tr>
+              <th style="${padStyle}">क्र.</th>
+              <th style="${padStyle}">खाद्यान्न सामग्री</th>
+              <th style="${padStyle}">1 दिन की खपत</th>
+              <th style="background:#fef3c7; ${padStyle}">आवश्यकता (${data.days} दिन)</th>
+              <th style="${padStyle}">वर्तमान शेष स्टॉक</th>
+              <th style="${padStyle}">स्थिति (कमी / अधिक)</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function buildPrintDocumentHtml(ps) {
+      let title = 'आँगनवाड़ी खाद्यान्न भंडार एवं वितरण पंजी';
+      let sub = 'समेकित बाल विकास सेवा (ICDS) — मासिक रजिस्टर';
+      let extraMeta = '';
+      let tableHtml = '';
+
+      if (ps.target === 'stock') {
+        title = 'मासिक खाद्यान्न स्टॉक सारांश';
+        sub = 'पूर्व अवशेष, प्राप्त, कुल खर्च एवं वर्तमान शेष विवरण';
+        tableHtml = buildStockPrintTableHtml(ps);
+      } else if (ps.target === 'monthly') {
+        const mData = computeMonthlyRows();
+        title = 'मासिक खाद्यान्न आवश्यकता एवं स्टॉक कमी विवरण';
+        sub = `कुल गणना दिवस: ${mData.days} दिन • कुल लाभार्थी × दिन: ${mData.benDays}`;
+        extraMeta = `<strong>कमी वाली सामग्री:</strong> ${mData.shortCount}`;
+        tableHtml = buildMonthlyPrintTableHtml(ps);
+      } else {
+        tableHtml = buildRegisterPrintTableHtml(ps);
+      }
+
+      return `
+        <div class="ps-doc" style="font-size:${ps.fontSizePt}pt;">
+          <div class="ps-doc-title">${title}</div>
+          <div class="ps-doc-sub">${sub}</div>
+          ${ps.showMeta ? buildPrintMetaBarHtml(extraMeta) : ''}
+          ${tableHtml}
+          ${ps.showSignature ? buildPrintSignatureHtml() : ''}
+        </div>
+      `;
+    }
+
+    function injectDynamicPrintStyle(ps) {
+      let styleEl = document.getElementById('dynamicPrintStyle');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'dynamicPrintStyle';
+        document.head.appendChild(styleEl);
+      }
+      const sizeToken = `${ps.paperSize} ${ps.orientation}`;
+      styleEl.textContent = `@page { size: ${sizeToken}; margin: ${ps.marginMm}mm; }`;
+    }
+
+    function renderPrintPreview() {
+      const ps = ensurePrintSettings(appState);
+      const dims = getPageDimsMm(ps);
+      const paper = document.getElementById('psPreviewPaper');
+      const scaler = document.getElementById('psPaperScaler');
+      const viewport = document.getElementById('psPaperViewport');
+      if (!paper || !scaler || !viewport) return;
+
+      paper.style.width = `${dims.w}mm`;
+      paper.style.minHeight = `${dims.h}mm`;
+      paper.style.padding = `${ps.marginMm}mm`;
+      paper.innerHTML = buildPrintDocumentHtml(ps);
+
+      // Update live summary & smart warning
+      const summaryEl = document.getElementById('psPreviewSummary');
+      const warnEl = document.getElementById('psPreviewWarn');
+      const counts = countRegisterPrintCols(ps);
+      const orientHi = ps.orientation === 'landscape' ? 'Landscape (आड़ा)' : 'Portrait (खड़ा)';
+      if (summaryEl) {
+        const colNote = ps.target === 'register' ? ` • ${counts.totalCols} कॉलम` : '';
+        summaryEl.textContent = `${ps.paperSize} ${orientHi} (${dims.w}×${dims.h} mm) • मार्जिन: ${ps.marginMm}mm • फ़ॉन्ट: ${ps.fontSizePt}pt${colNote}`;
+      }
+      if (warnEl) {
+        let warnMsg = '';
+        if (ps.target === 'register' && ps.orientation === 'portrait' && counts.totalCols > 16) {
+          warnMsg = 'सुझाव: अधिक कॉलम के लिए Landscape या भाग 1/2 चुनें';
+        } else if (ps.target === 'register' && counts.itemCount === 0 && counts.attCount === 0) {
+          warnMsg = 'चेतावनी: कम से कम 1 कॉलम चुनें';
+        }
+        warnEl.textContent = warnMsg;
+        warnEl.classList.toggle('hidden', !warnMsg);
+      }
+
+      // Scale paper nicely to fit preview viewport width
+      requestAnimationFrame(() => {
+        const pxPerMm = 3.7795;
+        const paperPxW = dims.w * pxPerMm;
+        const paperPxH = paper.scrollHeight || (dims.h * pxPerMm);
+        const availW = Math.max(260, viewport.clientWidth - 20);
+        const scale = Math.min(1, availW / paperPxW);
+        scaler.style.transform = `scale(${scale.toFixed(4)})`;
+        scaler.style.width = `${paperPxW}px`;
+        scaler.style.height = `${Math.ceil(paperPxH * scale)}px`;
+        scaler.style.margin = '0 auto';
+      });
+    }
+
+    function onPrintSetupChange() {
+      const ps = readPrintSettingsFromControls();
+      persistState();
+      updatePrintControlsVisibility(ps);
+      injectDynamicPrintStyle(ps);
+      renderPrintPreview();
+    }
+
+    function applyAutoA4Fit() {
+      const ps = ensurePrintSettings(appState);
+      ps.paperSize = 'A4';
+      const counts = countRegisterPrintCols(ps);
+      if (ps.target === 'register') {
+        if (counts.totalCols > 16) {
+          ps.orientation = 'landscape';
+          ps.marginMm = 4;
+          if (counts.totalCols >= 34) {
+            ps.fontSizePt = 6;
+            ps.cellPadPx = 1;
+            ps.dateColWidthMm = 20;
+          } else if (counts.totalCols >= 22) {
+            ps.fontSizePt = 7.5;
+            ps.cellPadPx = 2;
+            ps.dateColWidthMm = 22;
+          } else {
+            ps.fontSizePt = 9;
+            ps.cellPadPx = 3;
+            ps.dateColWidthMm = 24;
+          }
+        } else {
+          ps.orientation = 'portrait';
+          ps.marginMm = 8;
+          ps.fontSizePt = 9;
+          ps.cellPadPx = 3;
+          ps.dateColWidthMm = 24;
+        }
+      } else {
+        ps.orientation = 'portrait';
+        ps.marginMm = 8;
+        ps.fontSizePt = 9.5;
+        ps.cellPadPx = 3;
+        ps.dateColWidthMm = 34;
+      }
+      ps.fitWidth = true;
+      persistState();
+      syncControlsFromPrintSettings();
+      injectDynamicPrintStyle(ps);
+      renderPrintPreview();
+      showToast('A4 ऑटो फ़िट सेटिंग लागू हो गई!');
+    }
+
+    function applyPrintColPreset(preset) {
+      const ps = ensurePrintSettings(appState);
+      if (preset === 'all') {
+        ITEMS_CONFIG.forEach(item => { ps.itemCols[item.id] = true; });
+        PRINT_ATT_DEFS.forEach(d => { ps.attCols[d.key] = true; });
+      } else if (preset === 'none') {
+        ITEMS_CONFIG.forEach(item => { ps.itemCols[item.id] = false; });
+      } else if (preset === 'part1') {
+        ITEMS_CONFIG.forEach((item, idx) => { ps.itemCols[item.id] = idx < 9; });
+        ps.orientation = 'landscape';
+        ps.fontSizePt = 8;
+        ps.cellPadPx = 2;
+      } else if (preset === 'part2') {
+        ITEMS_CONFIG.forEach((item, idx) => { ps.itemCols[item.id] = idx >= 9; });
+        ps.orientation = 'landscape';
+        ps.fontSizePt = 8;
+        ps.cellPadPx = 2;
+      } else if (preset === 'active') {
+        const summary = getStockSummary();
+        let activeCount = 0;
+        ITEMS_CONFIG.forEach(item => {
+          const s = summary[item.id];
+          const isActive = (s.opening > 0 || s.received > 0 || s.spent > 0);
+          ps.itemCols[item.id] = isActive;
+          if (isActive) activeCount++;
+        });
+        if (activeCount === 0) {
+          showToast('अभी किसी सामग्री में स्टॉक/खर्च नहीं है — सभी कॉलम रखे गए', true);
+          ITEMS_CONFIG.forEach(item => { ps.itemCols[item.id] = true; });
+        }
+      }
+      persistState();
+      syncControlsFromPrintSettings();
+      injectDynamicPrintStyle(ps);
+      renderPrintPreview();
+    }
+
+    function resetPrintSetupDefaults() {
+      appState.printSettings = getDefaultPrintSettings();
+      persistState();
+      syncControlsFromPrintSettings();
+      injectDynamicPrintStyle(appState.printSettings);
+      renderPrintPreview();
+      showToast('A4 डिफ़ॉल्ट प्रिंट सेटिंग लागू हो गई।');
+    }
+
+    function openPrintSetup(targetOverride) {
+      const ps = ensurePrintSettings(appState);
+      if (targetOverride && ['register', 'stock', 'monthly'].includes(targetOverride)) {
+        ps.target = targetOverride;
+        persistState();
+      }
+      renderRegisterTable();
+      syncControlsFromPrintSettings();
+      injectDynamicPrintStyle(ps);
+      document.getElementById('printSetupModal').classList.remove('hidden');
+      renderPrintPreview();
+    }
+
+    function closePrintSetup() {
+      document.getElementById('printSetupModal').classList.add('hidden');
+    }
+
+    function handlePrintSetupBackdrop(e) {
+      if (e.target && e.target.id === 'printSetupModal') closePrintSetup();
+    }
+
+    function populatePrintRoot() {
+      const ps = ensurePrintSettings(appState);
+      injectDynamicPrintStyle(ps);
+      const root = document.getElementById('printRoot');
+      if (root) root.innerHTML = buildPrintDocumentHtml(ps);
+    }
+
+    function executeConfiguredPrint() {
+      const ps = readPrintSettingsFromControls();
+      persistState();
+      populatePrintRoot();
+      if (window.AndroidAPI && typeof window.AndroidAPI.printPageWithSetup === 'function') {
+        window.AndroidAPI.printPageWithSetup(ps.paperSize, ps.orientation === 'landscape');
+      } else {
+        window.print();
+      }
+    }
+
+    window.addEventListener('beforeprint', populatePrintRoot);
+    window.addEventListener('resize', () => {
+      const modal = document.getElementById('printSetupModal');
+      if (modal && !modal.classList.contains('hidden')) renderPrintPreview();
+    });
+
     document.addEventListener('keydown', (e) => {
+      const psModal = document.getElementById('printSetupModal');
+      if (e.key === 'Escape' && psModal && !psModal.classList.contains('hidden')) {
+        closePrintSetup();
+        return;
+      }
       const modal = document.getElementById('quickCalcModal');
       if (!modal || modal.classList.contains('hidden')) return;
       if (e.key === 'Escape') { closeQuickCalc(); return; }
@@ -2626,6 +3791,8 @@
       loadRegisteredIntoMonthly();
       refreshAllUI();
       renderQuickCalc();
+      injectDynamicPrintStyle(ensurePrintSettings(appState));
+      populatePrintRoot();
     });
   </script>
   <script>
