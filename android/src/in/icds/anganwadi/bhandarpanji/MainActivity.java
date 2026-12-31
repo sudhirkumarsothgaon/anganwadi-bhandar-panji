@@ -4,11 +4,9 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -324,50 +322,6 @@ public class MainActivity extends Activity {
                         .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
                         .build();
                 pm.print(jobName, adapter, attrs);
-            });
-        }
-
-        @JavascriptInterface
-        public void openPoshanTracker() {
-            runOnUiThread(() -> {
-                final String pkg = "com.poshantracker";
-                try {
-                    Intent launch = getPackageManager().getLaunchIntentForPackage(pkg);
-                    if (launch != null) {
-                        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        startActivity(launch);
-                        return;
-                    }
-                } catch (Exception ignored) {
-                    // Fall through to Play Store
-                }
-                try {
-                    Intent market = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + pkg));
-                    market.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(market);
-                    showToast("Poshan Tracker इंस्टॉल नहीं है — Play Store खुल रहा है");
-                } catch (ActivityNotFoundException e) {
-                    try {
-                        Intent web = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + pkg));
-                        web.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        startActivity(web);
-                    } catch (Exception ex) {
-                        showToast("Poshan Tracker ऐप फ़ोन में नहीं मिला");
-                    }
-                }
-            });
-        }
-
-        @JavascriptInterface
-        public void openPoshanWeb() {
-            runOnUiThread(() -> {
-                try {
-                    Intent web = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.poshantracker.in/"));
-                    web.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(web);
-                } catch (Exception e) {
-                    showToast("वेब पोर्टल खोलने के लिए ब्राउज़र नहीं मिला");
-                }
             });
         }
     }
